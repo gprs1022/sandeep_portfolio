@@ -218,14 +218,14 @@ export const ProcessTimeline: React.FC = () => {
                 {/* Stage Specific Interactive SVG / Visual Demonstrations */}
                 <div className="w-full h-full flex items-center justify-center pt-8">
                   {currentStage.visualType === 'idea' && (
-                    <div className="grid grid-cols-2 gap-4 w-full h-full p-2">
-                      <div className="rounded-xl overflow-hidden border border-[#f4efe6]/10 relative group">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop" alt="Moodboard" className="w-full h-full object-cover" />
-                        <span className="absolute bottom-2 left-2 text-[10px] font-mono bg-black/80 px-2 py-0.5 rounded text-[#e5a93b]">Indian Folk Reference</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full items-center">
+                      <div className="aspect-video rounded-xl overflow-hidden border border-[#f4efe6]/10 bg-[#0a0908] relative group">
+                        <img src="/images/projects/scary-kaala-chakra.png" alt="Scary Crow Kaala Chakra" className="w-full h-full object-contain" />
+                        <span className="absolute bottom-2 left-2 text-[10px] font-mono bg-black/85 px-2 py-0.5 rounded text-[#e5a93b]">Scary Crow Key Art</span>
                       </div>
-                      <div className="rounded-xl overflow-hidden border border-[#f4efe6]/10 relative group">
-                        <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=600&auto=format&fit=crop" alt="Color script" className="w-full h-full object-cover" />
-                        <span className="absolute bottom-2 left-2 text-[10px] font-mono bg-black/80 px-2 py-0.5 rounded text-[#ff6b35]">Saffron Color Script</span>
+                      <div className="aspect-video rounded-xl overflow-hidden border border-[#f4efe6]/10 bg-[#0a0908] relative group">
+                        <img src="/images/projects/vidhi-ka-vidhan.png" alt="Vidhi Ka Vidhan" className="w-full h-full object-contain" />
+                        <span className="absolute bottom-2 left-2 text-[10px] font-mono bg-black/85 px-2 py-0.5 rounded text-[#ff6b35]">Toon Acharya Story</span>
                       </div>
                     </div>
                   )}
@@ -245,18 +245,14 @@ export const ProcessTimeline: React.FC = () => {
                   )}
 
                   {currentStage.visualType === 'character' && (
-                    <div className="grid grid-cols-3 gap-3 w-full h-full items-center p-2">
-                      <div className="p-3 rounded-xl bg-[#141210] border border-[#f4efe6]/08 text-center flex flex-col items-center justify-center">
-                        <span className="text-[11px] font-mono text-[#e5a93b] mb-1">FRONT</span>
-                        <div className="w-16 h-24 border border-dashed border-[#ff6b35]/50 rounded-lg flex items-center justify-center text-xs text-[#ff6b35]">0°</div>
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#181614] border border-[#ff6b35]/40 text-center flex flex-col items-center justify-center shadow-lg">
-                        <span className="text-[11px] font-mono text-[#ff6b35] font-bold mb-1">3/4 HERO</span>
-                        <div className="w-20 h-28 border-2 border-[#ff6b35] bg-[#ff6b35]/10 rounded-lg flex items-center justify-center text-xs font-bold text-[#f4efe6]">45°</div>
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#141210] border border-[#f4efe6]/08 text-center flex flex-col items-center justify-center">
-                        <span className="text-[11px] font-mono text-[#e5a93b] mb-1">PROFILE</span>
-                        <div className="w-16 h-24 border border-dashed border-[#ff6b35]/50 rounded-lg flex items-center justify-center text-xs text-[#ff6b35]">90°</div>
+                    <div className="relative w-full h-full rounded-xl overflow-hidden border border-[#f4efe6]/10 bg-white/95 p-2">
+                      <img
+                        src="/images/characters/char-heroine-saree.png"
+                        alt="Multi-Pose Character Turnaround"
+                        className="w-full h-full object-contain"
+                      />
+                      <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded bg-[#0a0908]/85 text-[10px] font-mono text-[#e5a93b]">
+                        Standing • Front Sit • Back Sit Pose Sheet
                       </div>
                     </div>
                   )}
@@ -282,31 +278,27 @@ export const ProcessTimeline: React.FC = () => {
                   )}
 
                   {currentStage.visualType === 'animate' && (
-                    <div className="w-full h-full flex flex-col justify-center items-center space-y-4">
-                      <div className="grid grid-cols-4 gap-3 w-full max-w-md">
-                        {['A / I', 'O / U', 'E / C', 'M / B / P'].map((ph, idx) => (
-                          <div key={ph} className="p-2 rounded-lg bg-[#141210] border border-[#f4efe6]/10 text-center">
-                            <div className="w-10 h-6 mx-auto mb-1 rounded-full border border-[#ff6b35] flex items-center justify-center text-[10px] text-[#f4efe6]">
-                              {idx === 0 ? '👄' : idx === 1 ? '😮' : idx === 2 ? '😬' : '😐'}
-                            </div>
-                            <span className="text-[10px] font-mono text-[#e5a93b]">{ph}</span>
-                          </div>
-                        ))}
+                    <div className="grid grid-cols-2 gap-3 w-full h-full p-2">
+                      <div className="relative rounded-xl overflow-hidden border border-[#f4efe6]/10 bg-white/95 p-2">
+                        <img src="/images/characters/char-run-cycle.png" alt="8-Frame Run Cycle" className="w-full h-full object-contain" />
+                        <span className="absolute bottom-2 left-2 text-[10px] font-mono bg-black/85 px-2 py-0.5 rounded text-[#ff6b35]">8-Frame Run Cycle</span>
                       </div>
-                      <div className="text-xs font-mono text-[#a89f91]">Phonetic Viseme Mapping & Exposure Sheet Synchronizer</div>
+                      <div className="relative rounded-xl overflow-hidden border border-[#f4efe6]/10 bg-white/95 p-2">
+                        <img src="/images/characters/char-hand-poses.png" alt="12 Hand Poses" className="w-full h-full object-contain" />
+                        <span className="absolute bottom-2 left-2 text-[10px] font-mono bg-black/85 px-2 py-0.5 rounded text-[#e5a93b]">12 Hand Poses</span>
+                      </div>
                     </div>
                   )}
 
                   {currentStage.visualType === 'final' && (
-                    <div className="relative w-full h-full rounded-xl overflow-hidden border border-[#f4efe6]/10">
+                    <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-[#f4efe6]/10 bg-[#0a0908]">
                       <img
-                        src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=800&auto=format&fit=crop"
-                        alt="Final Composite"
-                        className="w-full h-full object-cover"
+                        src="/images/projects/garib-pav-bhaji.png"
+                        alt="Final Composite Scene"
+                        className="w-full h-full object-contain"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-transparent to-transparent" />
-                      <div className="absolute bottom-3 left-4 text-xs font-mono text-[#e5a93b]">
-                        ✦ 35mm Grain • Atmospheric Volumetric Dusk Light • Master Grade
+                      <div className="absolute bottom-2 left-3 px-2.5 py-1 rounded bg-[#0a0908]/85 text-[10px] font-mono text-[#e5a93b]">
+                        ✦ Multi-Character Staging • Lighting & Master Export
                       </div>
                     </div>
                   )}

@@ -29,7 +29,7 @@ export const SelectedStories: React.FC<SelectedStoriesProps> = ({ onSelectProjec
               SELECTED <span className="text-gradient-saffron">STORIES</span>
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[#a89f91] max-w-xl">
-              An editorial showcase of 2D animated projects — where Indian folklore meets modern character design, rigging, and frame timing.
+              An editorial showcase of 2D animated projects across <strong className="text-[#f4efe6]">@ToonAcharya</strong> and <strong className="text-[#f4efe6]">@ScaryCrow-v8v</strong> — spanning Indian folklore, horror suspense, and street tales.
             </p>
           </div>
 
@@ -59,10 +59,10 @@ export const SelectedStories: React.FC<SelectedStoriesProps> = ({ onSelectProjec
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
+                transition={{ duration: 0.8, delay: index * 0.08 }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-8 lg:p-10 rounded-3xl bg-[#141210]/90 border border-[#f4efe6]/08 hover:border-[#ff6b35]/30 transition-all shadow-xl group"
               >
-                {/* Visual Artwork Column */}
+                {/* Exact 16:9 Visual Artwork Column */}
                 <div
                   className={`lg:col-span-7 ${
                     isEven ? 'lg:order-1' : 'lg:order-2'
@@ -78,41 +78,34 @@ export const SelectedStories: React.FC<SelectedStoriesProps> = ({ onSelectProjec
                       setCursorLabel('VIEW STORY', 'project');
                     }}
                     onMouseLeave={resetCursor}
-                    className="relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden cursor-pointer border border-[#f4efe6]/10 shadow-2xl bg-[#0a0908]"
+                    className="rounded-2xl overflow-hidden cursor-pointer border border-[#f4efe6]/10 shadow-2xl bg-[#0a0908]"
                   >
-                    <img
-                      src={project.posterImage}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-85 group-hover:brightness-100"
-                    />
-
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-transparent to-transparent opacity-80" />
-
-                    {/* Top Metadata Badges */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                      <span className="px-3 py-1 rounded-full bg-[#0a0908]/80 backdrop-blur-md border border-[#f4efe6]/10 text-[11px] font-mono text-[#ff6b35]">
-                        PROJECT {project.number}
-                      </span>
-
-                      <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-full bg-[#0a0908]/80 backdrop-blur-md border border-[#f4efe6]/10 text-[11px] font-mono text-[#e5a93b]">
-                          {project.fps}
-                        </span>
-                        <span className="px-2.5 py-1 rounded-full bg-[#0a0908]/80 backdrop-blur-md border border-[#f4efe6]/10 text-[11px] font-mono text-[#f4efe6]">
-                          {project.year}
-                        </span>
-                      </div>
+                    <div className="relative aspect-video w-full bg-[#0a0908] overflow-hidden">
+                      <img
+                        src={project.posterImage}
+                        alt={project.title}
+                        className="w-full h-full object-contain transition-opacity duration-500"
+                      />
                     </div>
 
-                    {/* Bottom Quick Trigger */}
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                      <span className="text-xs font-mono text-[#a89f91] flex items-center gap-1.5 bg-[#0a0908]/70 px-3 py-1 rounded-lg backdrop-blur-sm">
-                        <Layers className="w-3.5 h-3.5 text-[#ff6b35]" /> 4 Pipeline Phases
-                      </span>
+                    {/* Clean Metadata Footer Bar below 16:9 frame */}
+                    <div className="px-4 py-3 bg-[#100e0d] border-t border-[#f4efe6]/08 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#181614] border border-[#f4efe6]/10 text-[10px] font-mono text-[#ff6b35]">
+                          PROJECT {project.number}
+                        </span>
+                        {project.channelTag && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#181614] border border-[#f4efe6]/10 text-[10px] font-mono text-[#e5a93b]">
+                            {project.channelTag}
+                          </span>
+                        )}
+                        <span className="text-[11px] font-mono text-[#a89f91] flex items-center gap-1">
+                          <Layers className="w-3 h-3 text-[#ff6b35]" /> {project.fps}
+                        </span>
+                      </div>
 
-                      <div className="w-10 h-10 rounded-full bg-[#ff6b35] text-[#0a0908] flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg shadow-[#ff6b35]/40">
-                        <ArrowUpRight className="w-5 h-5" />
+                      <div className="w-8 h-8 rounded-full bg-[#ff6b35] text-[#0a0908] flex items-center justify-center group-hover:scale-110 transition-transform shadow-md flex-shrink-0">
+                        <ArrowUpRight className="w-4 h-4" />
                       </div>
                     </div>
                   </div>

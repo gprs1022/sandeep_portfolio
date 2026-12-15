@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { InstagramIcon, YoutubeIcon, TelegramIcon } from './SocialIcons';
+import { InstagramIcon, YoutubeIcon, TelegramIcon, LinkedinIcon, WhatsappIcon } from './SocialIcons';
 import { soundManager } from '../utils/audioEffects';
 import { setCursorLabel, resetCursor } from './CustomCursor';
 
@@ -30,10 +30,12 @@ export const Footer: React.FC = () => {
               onClick={() => soundManager.playClick()}
               className="inline-flex items-center gap-3 group"
             >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff6b35] to-[#e5a93b] p-[1.5px] shadow-lg shadow-[#ff6b35]/20">
-                <div className="w-full h-full bg-[#0a0908] rounded-[10px] flex items-center justify-center">
-                  <span className="font-display font-black text-sm text-[#f4efe6]">TA</span>
-                </div>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff6b35] to-[#e5a93b] p-[1.5px] shadow-lg shadow-[#ff6b35]/20 overflow-hidden">
+                <img
+                  src={PERSONAL_INFO.portraitImage}
+                  alt="Sandeep Singh"
+                  className="w-full h-full object-cover object-top rounded-[10px]"
+                />
               </div>
               <span className="font-serif-title font-bold text-2xl tracking-tight text-[#f4efe6] group-hover:text-[#ff6b35] transition-colors">
                 TOON <span className="text-[#ff6b35]">ACHARYA</span>
@@ -41,10 +43,32 @@ export const Footer: React.FC = () => {
             </Link>
 
             <p className="text-xs sm:text-sm text-[#a89f91] max-w-sm font-sans leading-relaxed">
-              2D Animator • Creator • Storyteller. Bringing stories to life with traditional soul and modern 2D animation craft.
+              Senior 2D Animator @ Veyomint • Creator @ToonAcharya. Bringing Indian stories to life with expressive character animation and Adobe Animate CC craft.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
+              <a
+                href={`${PERSONAL_INFO.whatsappUrl}?text=${encodeURIComponent('Hi Sandeep, I saw your portfolio and would like to discuss a 2D animation project.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => soundManager.playClick()}
+                className="w-9 h-9 rounded-full bg-[#141210] hover:bg-[#25D366] text-[#a89f91] hover:text-[#0a0908] flex items-center justify-center transition-all border border-[#f4efe6]/08"
+                aria-label="WhatsApp"
+              >
+                <WhatsappIcon className="w-4 h-4" />
+              </a>
+
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => soundManager.playClick()}
+                className="w-9 h-9 rounded-full bg-[#141210] hover:bg-[#0a66c2] text-[#a89f91] hover:text-white flex items-center justify-center transition-all border border-[#f4efe6]/08"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+
               <a
                 href={PERSONAL_INFO.instagram}
                 target="_blank"
@@ -132,7 +156,12 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <a href={PERSONAL_INFO.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-[#f4efe6] transition-colors">
-                    YouTube Lessons
+                    Toon Acharya (@ToonAcharya)
+                  </a>
+                </li>
+                <li>
+                  <a href={PERSONAL_INFO.scaryCrowYoutube} target="_blank" rel="noopener noreferrer" className="hover:text-[#f4efe6] transition-colors">
+                    Scary Crow (@ScaryCrow-v8v)
                   </a>
                 </li>
               </ul>

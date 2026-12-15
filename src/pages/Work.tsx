@@ -12,7 +12,7 @@ export const Work: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
 
-  const categories = ['All', 'Character Animation', 'Animation Process', 'Indian Storytelling', 'Experimental Animation'];
+  const categories = ['All', 'Horror & Suspense', 'Indian Storytelling', 'Character Animation', 'Animation Process', 'Experimental Animation'];
 
   const filtered = selectedCategory === 'All'
     ? FEATURED_PROJECTS
@@ -85,7 +85,7 @@ export const Work: React.FC = () => {
                   <img
                     src={project.posterImage}
                     alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 brightness-85 group-hover:brightness-100"
+                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 bg-[#0a0908]/80 px-2.5 py-1 rounded-full text-[10px] font-mono text-[#ff6b35] border border-[#f4efe6]/10 backdrop-blur-md">
                     PROJECT {project.number}

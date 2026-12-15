@@ -13,8 +13,8 @@ interface ShowreelModalProps {
 export const ShowreelModal: React.FC<ShowreelModalProps> = ({
   isOpen,
   onClose,
-  videoUrl = 'https://www.youtube-nocookie.com/embed/DXre1qcAF3C?autoplay=1&mute=0',
-  title = '2D Animation Showreel • Sandeep Singh (Toon Acharya)'
+  videoUrl = 'https://www.youtube-nocookie.com/embed/YfWSIVbwI0M?autoplay=1&rel=0',
+  title = 'छलावा (Chalawa) • Scary Crow (@ScaryCrow-v8v)'
 }) => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

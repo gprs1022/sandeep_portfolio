@@ -136,11 +136,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-6 rounded-2xl overflow-hidden border border-[#f4efe6]/10 aspect-video md:aspect-[4/3]">
+                <div className="md:col-span-6 rounded-2xl overflow-hidden border border-[#f4efe6]/10 aspect-video md:aspect-[4/3] bg-gradient-to-b from-[#f8f5ef] to-[#e6dfd2] p-3 flex items-center justify-center">
                   <img
                     src={project.characterDesign.image}
                     alt={project.characterDesign.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 </div>
 
@@ -177,11 +177,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                     key={idx}
                     className="rounded-xl overflow-hidden bg-[#181614] border border-[#f4efe6]/08 flex flex-col"
                   >
-                    <div className="aspect-[4/3] w-full overflow-hidden">
+                    <div className="aspect-video w-full overflow-hidden bg-[#0a0908]">
                       <img
                         src={panel.image}
                         alt={panel.frame}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-contain hover:scale-[1.03] transition-transform duration-300"
                       />
                     </div>
                     <div className="p-3">
@@ -222,11 +222,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
               {/* Active Tab Preview */}
               <div className="p-6 rounded-2xl bg-[#181614] border border-[#f4efe6]/08 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                <div className="md:col-span-7 aspect-video rounded-xl overflow-hidden border border-[#f4efe6]/10">
+                <div className="md:col-span-7 aspect-video rounded-xl overflow-hidden border border-[#f4efe6]/10 bg-[#0a0908]">
                   <img
                     src={project.processSteps[activeProcessTab]?.image}
                     alt={project.processSteps[activeProcessTab]?.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="md:col-span-5 space-y-3">

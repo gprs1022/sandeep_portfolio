@@ -10,7 +10,7 @@ export const CharacterGallery: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [inspectedCharacter, setInspectedCharacter] = useState<CharacterItem | null>(null);
 
-  const categories = ['All', 'Mythological', 'Traditional', 'Folk', 'Female', 'Experimental'];
+  const categories = ['All', 'Horror & Modern', 'Mythological', 'Traditional', 'Folk', 'Female', 'Experimental'];
 
   const filteredCharacters = activeCategory === 'All'
     ? CHARACTERS_GALLERY
@@ -60,10 +60,7 @@ export const CharacterGallery: React.FC = () => {
 
         {/* Irregular Editorial Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredCharacters.map((char, index) => {
-            // Asymmetric heights for editorial rhythm
-            const isTall = index % 3 === 0;
-
+          {filteredCharacters.map((char) => {
             return (
               <motion.div
                 key={char.id}
@@ -81,60 +78,49 @@ export const CharacterGallery: React.FC = () => {
                   setCursorLabel('CHARACTER STUDY', 'hover');
                 }}
                 onMouseLeave={resetCursor}
-                className={`group relative rounded-3xl overflow-hidden cursor-pointer bg-[#141210] border border-[#f4efe6]/08 hover:border-[#ff6b35]/40 transition-all duration-500 shadow-xl ${
-                  isTall ? 'md:row-span-2' : ''
-                }`}
+                className="group relative rounded-3xl overflow-hidden cursor-pointer bg-[#141210] border border-[#f4efe6]/08 hover:border-[#ff6b35]/40 transition-all duration-500 shadow-xl flex flex-col justify-between"
               >
-                {/* Character Image with slight motion */}
-                <div className="relative w-full h-full min-h-[360px] sm:min-h-[420px] overflow-hidden bg-[#0a0908]">
+                {/* Character Image with clean full-body framing (never overlaps or crops!) */}
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-gradient-to-b from-[#f8f5ef] via-[#efeae0] to-[#e4ddd0] flex items-center justify-center p-4">
                   <img
                     src={char.image}
                     alt={char.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 group-hover:-translate-y-2 transition-transform duration-700 brightness-85 group-hover:brightness-100"
+                    className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-700"
                   />
-
-                  {/* Gradient vignettes */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908] via-[#0a0908]/40 to-transparent" />
                 </div>
 
-                {/* Top Badge */}
-                <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span
-                    className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider backdrop-blur-md border"
-                    style={{
-                      backgroundColor: `${char.accentColor}20`,
-                      borderColor: `${char.accentColor}40`,
-                      color: char.accentColor
-                    }}
-                  >
-                    {char.category}
-                  </span>
-                </div>
-
-                {/* Hover Reveal: "CHARACTER STUDY" pill */}
-                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="px-3 py-1 rounded-full bg-[#ff6b35] text-[#0a0908] text-[10px] font-bold tracking-widest font-sans uppercase flex items-center gap-1 shadow-lg">
-                    <Sparkles className="w-3 h-3" />
-                    <span>CHARACTER STUDY</span>
+                {/* Bottom Details Card (Separated cleanly below image) */}
+                <div className="p-6 flex-1 flex flex-col justify-between bg-[#141210]">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span
+                        className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border bg-[#0a0908]"
+                        style={{
+                          borderColor: `${char.accentColor}60`,
+                          color: char.accentColor,
+                        }}
+                      >
+                        {char.category}
+                      </span>
+                      <span className="text-[10px] font-mono text-[#a89f91] flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Sparkles className="w-3 h-3 text-[#ff6b35]" /> INSPECT
+                      </span>
+                    </div>
+                    <span className="text-xs text-[#e5a93b] font-medium font-sans block">
+                      {char.archetype}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-serif-title font-bold text-[#f4efe6] group-hover:text-[#ff6b35] transition-colors mt-0.5">
+                      {char.name}
+                    </h3>
+                    <p className="text-xs text-[#a89f91] mt-2 line-clamp-2 leading-relaxed">
+                      {char.description}
+                    </p>
                   </div>
-                </div>
-
-                {/* Bottom Details Card */}
-                <div className="absolute bottom-0 inset-x-0 p-6 flex flex-col justify-end">
-                  <span className="text-xs text-[#e5a93b] font-medium font-sans">
-                    {char.archetype}
-                  </span>
-                  <h3 className="text-2xl font-serif-title font-bold text-[#f4efe6] group-hover:text-[#ff6b35] transition-colors mt-0.5">
-                    {char.name}
-                  </h3>
-                  <p className="text-xs text-[#a89f91] mt-2 line-clamp-2 leading-relaxed">
-                    {char.description}
-                  </p>
 
                   <div className="mt-4 pt-3 border-t border-[#f4efe6]/08 flex items-center justify-between text-[11px] font-mono text-[#a89f91]">
-                    <span>{char.specs.rigBones}</span>
-                    <span className="text-[#ff6b35] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      INSPECT <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span className="truncate pr-2">{char.specs.rigBones}</span>
+                    <span className="text-[#ff6b35] flex items-center gap-1 group-hover:translate-x-1 transition-transform flex-shrink-0">
+                      STUDY <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </div>
@@ -168,13 +154,13 @@ export const CharacterGallery: React.FC = () => {
               className="relative w-full max-w-4xl bg-[#141210] border border-[#f4efe6]/12 rounded-3xl overflow-hidden shadow-2xl z-10 grid grid-cols-1 md:grid-cols-12"
             >
               {/* Left Image View */}
-              <div className="md:col-span-6 relative aspect-square md:aspect-auto min-h-[300px] overflow-hidden bg-[#0a0908]">
+              <div className="md:col-span-6 relative aspect-square md:aspect-auto min-h-[320px] overflow-hidden bg-gradient-to-b from-[#f8f5ef] to-[#e6dfd2] flex items-center justify-center p-4">
                 <img
                   src={inspectedCharacter.image}
                   alt={inspectedCharacter.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full max-h-[420px] object-contain"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-transparent to-transparent md:hidden" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/40 via-transparent to-transparent md:hidden pointer-events-none" />
               </div>
 
               {/* Right Bio & Rigging Specs */}

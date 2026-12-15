@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Volume2, VolumeX, Film } from 'lucide-react';
+import { PERSONAL_INFO } from '../data/portfolioData';
 import { soundManager } from '../utils/audioEffects';
 import { setCursorLabel, resetCursor } from './CustomCursor';
 
@@ -55,12 +56,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreel }) => {
             onMouseLeave={resetCursor}
             className="flex items-center gap-3 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff6b35] via-[#e85d04] to-[#e5a93b] p-[1.5px] shadow-lg shadow-[#ff6b35]/20 group-hover:scale-105 transition-transform duration-300">
-              <div className="w-full h-full bg-[#0a0908] rounded-[10px] flex items-center justify-center">
-                <span className="font-display font-black text-sm text-[#f4efe6] tracking-tighter">
-                  TA
-                </span>
-              </div>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff6b35] via-[#e85d04] to-[#e5a93b] p-[1.5px] shadow-lg shadow-[#ff6b35]/20 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+              <img
+                src={PERSONAL_INFO.portraitImage}
+                alt="Sandeep Singh"
+                className="w-full h-full object-cover object-top rounded-[10px]"
+              />
             </div>
 
             <div className="flex flex-col">
