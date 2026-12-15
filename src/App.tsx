@@ -5,6 +5,8 @@ import { Footer } from './components/Footer';
 import { CustomCursor } from './components/CustomCursor';
 import { Preloader } from './components/Preloader';
 import { ShowreelModal } from './components/ShowreelModal';
+import { WhatsappIcon } from './components/SocialIcons';
+import { PERSONAL_INFO } from './data/portfolioData';
 
 // Pages
 import { Home } from './pages/Home';
@@ -61,6 +63,18 @@ export function App() {
 
         <Footer />
       </div>
+
+      {/* Global Floating WhatsApp Direct Button */}
+      <a
+        href={`${PERSONAL_INFO.whatsappUrl}?text=${encodeURIComponent('Hi Sandeep, I visited your portfolio and would like to chat!')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-6 right-6 z-[9000] inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-[#0a0908] font-bold text-xs uppercase tracking-wider shadow-2xl shadow-[#25D366]/35 hover:scale-105 transition-all"
+      >
+        <WhatsappIcon className="w-4 h-4" />
+        <span className="hidden sm:inline">WhatsApp Me</span>
+      </a>
 
       {/* Global Master Showreel Modal */}
       <ShowreelModal

@@ -4,6 +4,7 @@ export interface Project {
   title: string;
   subtitle: string;
   category: string;
+  channelTag?: string;
   year: string;
   duration: string;
   fps: string;
@@ -39,7 +40,7 @@ export interface CharacterItem {
   id: string;
   name: string;
   archetype: string;
-  category: 'Folk' | 'Traditional' | 'Mythological' | 'Male' | 'Female' | 'Experimental';
+  category: 'Folk' | 'Traditional' | 'Mythological' | 'Female' | 'Horror & Modern' | 'Experimental';
   tagline: string;
   description: string;
   lore: string;
@@ -65,512 +66,1215 @@ export interface ProcessStage {
 
 export interface YoutubeVideo {
   id: string;
+  youtubeId: string;
+  channel: 'Toon Acharya' | 'Scary Crow';
   title: string;
   category: string;
   duration: string;
   views: string;
+  published: string;
   description: string;
   thumbnail: string;
   videoUrl: string;
+  embedUrl: string;
   badge?: string;
 }
 
 export interface InstagramPost {
   id: string;
+  shortcode: string;
+  kind: 'reel' | 'p';
   title: string;
   caption: string;
   date: string;
   url: string;
+  embedUrl: string;
   category: string;
   image: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  alternateTitle: string;
+  company: string;
+  companyUrl: string;
+  period: string;
+  location: string;
+  highlights: string[];
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period: string;
 }
 
 export const PERSONAL_INFO = {
   name: 'Sandeep Singh',
   brandName: 'Toon Acharya',
   initials: 'TA',
+  currentRole: 'Senior 2D Animator at Veyomint',
+  company: 'Veyomint',
+  companyUrl: 'https://www.linkedin.com/company/143920601/',
   roles: [
-    '2D Animator',
-    'Animation Creator',
+    'Senior 2D Animator at Veyomint',
+    'Creator @ToonAcharya',
+    'Creator @ScaryCrow-v8v',
+    'Character Animator',
     'Visual Storyteller',
-    'YouTube Creator',
-    'Animation Educator'
   ],
   headline: 'I bring stories to life, one frame at a time.',
-  bioSummary: "I'm Sandeep Singh — a 2D animator and creator exploring Indian stories, characters and imagination through animation.",
+  bioSummary:
+    "I'm Sandeep Singh — Senior 2D Animator at Veyomint in Noida, creator of Toon Acharya (@ToonAcharya) and Scary Crow (@ScaryCrow-v8v), with 507K+ combined YouTube views across Indian moral, mythological, and horror animation.",
   longBio: [
-    "I'm Sandeep Singh, a 2D animator and creator building my journey one frame at a time. I love creating expressive characters, experimenting with movement and exploring the possibilities of visual storytelling.",
-    "My work is especially inspired by Indian characters, culture and stories — bringing familiar visual elements, traditional attire, rich mythology and folklore into the vibrant world of 2D animation.",
-    "Alongside animation production, I share my creative process and journey through online content, YouTube tutorials, and community discussions — helping fellow artists discover the world behind the finished frame."
+    'I am a 2D Animator and visual storyteller currently working as Senior Animator at Veyomint in Noida, Uttar Pradesh. I focus on bringing characters, narratives, and ideas to life through expressive movement, clear staging, and thoughtful visual pacing.',
+    'Alongside my studio work, I run two YouTube channels: Toon Acharya (@ToonAcharya) for Indian moral stories, folklore, and step-by-step Adobe Animate CC tutorials, and Scary Crow (@ScaryCrow-v8v) for spine-chilling 2D animated Hindi horror stories — surpassing 464K+ views with hits like Chalawa (456K+ views).',
+    'Across YouTube, Instagram (@toonacharya), and Telegram, I share real character rigs, sitting & run cycles, hand pose guides, and live Q&A sessions to help aspiring animators grow.',
   ],
   email: 'sandeepsingh957528@gmail.com',
+  phone: '+91 8815828455',
+  whatsappNumber: '918815828455',
+  whatsappUrl: 'https://wa.me/918815828455',
+  linkedin: 'https://www.linkedin.com/in/sandeep-singh-3a7297456/',
   instagram: 'https://www.instagram.com/toonacharya/',
   telegram: 'https://t.me/Toonacharya',
-  youtube: 'https://youtube.com/@toonacharya',
-  location: 'India',
-  showreelUrl: 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&mute=0',
+  youtube: 'https://www.youtube.com/channel/UC5hKj1j7CC6n9o6O9BVeGZw',
+  youtubeHandle: '@ToonAcharya',
+  scaryCrowYoutube: 'https://www.youtube.com/@ScaryCrow-v8v',
+  scaryCrowHandle: '@ScaryCrow-v8v',
+  location: 'Noida, Uttar Pradesh, India',
+  showreelUrl: 'https://www.youtube-nocookie.com/embed/YfWSIVbwI0M?autoplay=1&rel=0',
+  portraitImage: '/images/sandeep-profile.jpg',
+  studioImage: '/images/sandeep-studio.png',
+  heroBannerImage: '/images/toon-acharya-hero.jpg',
+  stats: {
+    totalViews: '507K+',
+    totalSubscribers: '1,129+',
+    totalVideos: '120+',
+    youtubeSubscribers: '556+',
+    youtubeVideos: '113+',
+    youtubeViews: '43.4K+',
+    scaryCrowSubscribers: '573+',
+    scaryCrowVideos: '7',
+    scaryCrowViews: '464.4K+',
+    instagramPosts: '65',
+    instagramFollowers: '39+',
+  },
   currentYear: 2026,
 };
 
+export const EXPERIENCE_LIST: ExperienceItem[] = [
+  {
+    role: 'Senior Animator',
+    alternateTitle: '2D Animator',
+    company: 'Veyomint',
+    companyUrl: 'https://www.linkedin.com/company/143920601/',
+    period: 'Dec 2025 – Present',
+    location: 'Noida, Uttar Pradesh, India',
+    highlights: [
+      'Create expressive 2D character animations, body mechanics, and lip-sync sequences that bring stories and characters to life.',
+      'Translate scripts and creative briefs into storyboards, animatics, and polished scene layouts.',
+      'Design and prepare character assets, poses, and motion graphics elements for smooth animation workflows.',
+      'Maintain visual consistency, timing, pacing, and frame-by-frame polish across animated scenes.',
+      'Collaborate with creative team members to refine visual storytelling and deliver engaging animated content.',
+    ],
+  },
+];
+
+export const EDUCATION_LIST: EducationItem[] = [
+  {
+    institution: 'Government Autonomous College, Satna',
+    degree: 'Bachelor of Commerce (B.Com), Commerce',
+    period: 'Graduate Degree',
+  },
+  {
+    institution: 'Government School, Aabair, Satna',
+    degree: '12th / Higher Secondary',
+    period: 'Higher Secondary',
+  },
+  {
+    institution: 'Naveen Saraswati School',
+    degree: '10th / Secondary',
+    period: 'Secondary School',
+  },
+];
+
+export const LINKEDIN_SKILLS: string[] = [
+  '2D Animation',
+  'Character Animation',
+  'Character Design',
+  'Lip Sync',
+  'Storyboarding',
+  'Visual Storytelling',
+  'Animation Production',
+  'Motion Graphics',
+  'Traditional Animation',
+  'Video Editing',
+  'Computer Animation',
+  '3D Animation',
+  'Realistic Animation',
+  'Adobe Animate CC',
+];
+
 export const FEATURED_PROJECTS: Project[] = [
   {
-    id: 'flute-of-vrindavan',
+    id: 'scary-crow-chalawa',
     number: '01',
-    title: 'The Flute of Vrindavan',
-    subtitle: 'Character Animation & Cultural Nuance',
-    category: 'Character Animation',
+    title: 'छलावा, काला चक्र & काले तंत्र में कैद रेडियो',
+    subtitle: 'Scary Crow (@ScaryCrow-v8v) • 464K+ Channel Views',
+    category: 'Horror & Suspense',
+    channelTag: '@ScaryCrow-v8v',
     year: '2026',
-    duration: '0:48',
+    duration: '34:07',
     fps: '24 fps',
-    tags: ['2D Animation', 'Character Design', 'Traditional Clothing', 'Expressive Acting'],
-    shortDescription: 'Bringing expressive Indian-inspired characters to life through fluid hand-drawn 2D animation, delicate flute playing postures, and organic cloth physics.',
-    heroQuote: 'Every gesture carries centuries of Indian folklore, distilled into 24 frames per second.',
-    concept: 'An exploration of lyrical character motion and traditional aesthetics. The goal was to animate the subtle finger movements, eye direction, and gentle sway of a flute player while maintaining expressive line weight and stylized Indian iconography.',
+    tags: ['Scary Crow', '456K+ Views', 'Horror Animation', 'Atmospheric Lighting'],
+    shortDescription:
+      'Flagship 2D animated Hindi horror anthology on @ScaryCrow-v8v — led by Chalawa (456K+ views), Dukaan Ki Aakhri Raat (5.4K+ views), Kaala Chakra, and Kaale Tantra Mein Kaid Radio.',
+    heroQuote:
+      'Suspense lives in shadows, trembling hands, flickering diyas, and the eerie silence just before a ghost speaks.',
+    concept:
+      'Produced as long-form 18+ mature Hindi horror episodes and vertical hook Shorts, pairing haunting night environments, glowing cursed objects (radios & amulets), and intense tantrik/village character acting.',
     characterDesign: {
-      title: 'Stylized Indian Iconography',
-      description: 'Hand-crafted silhouette featuring flowing peacock-feathered turban, draped saffron dhoti with layered linework, and soft facial expressions capturing playful innocence.',
-      highlights: ['Flowing draped cloth physics', 'Expressive eye blinks & micro-smiles', 'Traditional jewelry articulation', 'Distinct dynamic silhouette'],
-      image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=800&auto=format&fit=crop'
+      title: 'Tantrik Mystic, Investigators & Haunted Cast',
+      description:
+        'A versatile suspense cast featuring the intense Tilak-clad Tantrik mystic, police inspector, investigative reporter, narrator, and terrified villagers designed for dramatic chiaroscuro lighting.',
+      highlights: [
+        'Dramatic horror rim-lighting & glowing eye/amulet overlays',
+        'Custom suspense cast (Tantrik, Inspector, Reporter, Villagers)',
+        'Cursed radio & haunted chakra prop animations',
+        '464,409+ verified views across 7 episodes on @ScaryCrow-v8v',
+      ],
+      image: '/images/characters/char-tantrik.png',
     },
     storyboard: {
-      title: 'Cinematic Beat Breakdown',
-      description: 'Carefully staged key poses focusing on the anticipation before the flute touches the lips, followed by lyrical camera push-in during the melodic climax.',
+      title: 'Scary Crow Episode Key Art & Beats',
+      description:
+        'High-tension thumbnail compositions and haunting scene moments from Kaala Chakra, Kaale Tantra Mein Kaid Radio, and Chalawa.',
       panels: [
-        { frame: '01 - Establishing', note: 'Wide shot under the Kadamba tree, dusk ambiance', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop' },
-        { frame: '02 - Anticipation', note: 'Close-up on hands lifting the bamboo flute', image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop' },
-        { frame: '03 - Performance', note: 'Full character sway with synchronized cloth ripples', image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=600&auto=format&fit=crop' },
-        { frame: '04 - Resolution', note: 'Smiling eye-contact frame transitioning into logo mark', image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&auto=format&fit=crop' }
-      ]
+        {
+          frame: '01 - Kaala Chakra',
+          note: 'Cursed spinning amulet trapping an unsuspecting villager',
+          image: '/images/projects/scary-kaala-chakra.png',
+        },
+        {
+          frame: '02 - Kaale Tantra Radio',
+          note: 'Possessed vintage radio glowing crimson in midnight room',
+          image: '/images/projects/scary-kaala-tantra-radio.png',
+        },
+        {
+          frame: '03 - Trapped Voices',
+          note: 'High-stakes confrontation smashing the cursed radio',
+          image: '/images/projects/scary-trapped-voices.png',
+        },
+        {
+          frame: '04 - 5 Chalawa Shorts',
+          note: 'Vertical 9:16 horror hook cuts adapted from 456K-view Chalawa',
+          image: '/images/projects/chalawa-shorts-grid.jpg',
+        },
+      ],
     },
     processSteps: [
-      { phase: 'Phase 01', title: 'Rough Gesture Pass', description: 'Loose pencil strokes defining rhythm and center of gravity.', visualType: 'rough', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=600&auto=format&fit=crop' },
-      { phase: 'Phase 02', title: 'Key Frame Timing', description: 'Spacing charts calibrated on 2s with snappy acceleration.', visualType: 'sketch', image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop' },
-      { phase: 'Phase 03', title: 'Vector Clean-up', description: 'Crisp tapered ink lines preserving hand-drawn vitality.', visualType: 'rig', image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=600&auto=format&fit=crop' },
-      { phase: 'Phase 04', title: 'Warm Palette & Comp', description: 'Saffron, turmeric yellow and dusk teal with soft ambient bloom.', visualType: 'final', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop' }
+      {
+        phase: 'Step 01',
+        title: 'Horror Cast Sheets',
+        description: 'Designing the Tantrik, villagers, and police officers with consistent dark palettes.',
+        visualType: 'sketch',
+        image: '/images/characters/char-tantrik.png',
+      },
+      {
+        phase: 'Step 02',
+        title: 'Haunted Room & Village BG',
+        description: 'Layering moonlit chandni alleys, cracked plaster walls, and flickering diya pools.',
+        visualType: 'color',
+        image: '/images/projects/choukhat-village-night.png',
+      },
+      {
+        phase: 'Step 03',
+        title: 'Supernatural VFX Pass',
+        description: 'Animating crimson radio dials, spirit silhouettes, and trembling horror holds.',
+        visualType: 'rig',
+        image: '/images/projects/scary-kaala-saaya.png',
+      },
+      {
+        phase: 'Step 04',
+        title: 'Key Art & Episode Master',
+        description: 'Packaging dramatic horror thumbnails and 30+ minute stereo sound-mixed films.',
+        visualType: 'final',
+        image: '/images/projects/scary-kaala-chakra.png',
+      },
     ],
-    techniques: ['2D Character Animation', 'Frame-by-Frame Linework', 'Cloth Simulation Overlap', 'Traditional Indian Storytelling', 'Cinematic Compositing'],
-    videoUrl: 'https://www.youtube-nocookie.com/embed/DXre1qcAF3C',
-    posterImage: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=1200&auto=format&fit=crop',
-    bannerGradient: 'from-[#ff6b35]/20 via-[#181614] to-[#0a0908]'
+    techniques: [
+      'Horror Pacing & Suspense',
+      'Chiaroscuro 2D Lighting',
+      'Glowing Curse VFX',
+      'Character Acting',
+      'Long-Form Sound Design',
+    ],
+    videoUrl: 'https://www.youtube-nocookie.com/embed/YfWSIVbwI0M?rel=0',
+    posterImage: '/images/projects/scary-kaala-chakra.png',
+    bannerGradient: 'from-[#e11d48]/25 via-[#181614] to-[#0a0908]',
   },
   {
-    id: 'warrior-of-the-desert',
+    id: 'rahasyamayi-lakadhara',
     number: '02',
-    title: 'The Desert Sentinel',
-    subtitle: 'Full Animation Pipeline & Rigging Study',
-    category: 'Animation Process',
-    year: '2025',
-    duration: '1:12',
-    fps: '24 fps',
-    tags: ['Cutout Rigging', 'Lip-Sync', 'Character Poses', 'Timeline Pacing', 'Rough to Final'],
-    shortDescription: 'A comprehensive study dissecting the full animation pipeline: from rough thumbnail gestures and bone rigging to phonetic lip-sync and final color compositing.',
-    heroQuote: 'Bridging the gap between flexible bone rigs and the organic soul of hand-drawn animation.',
-    concept: 'Demonstrating how a robust hybrid 2D pipeline operates in a modern creator studio. We developed custom character deformers and facial switch layers to allow expressive Rajasthani dialogue delivery while keeping production fast and flexible.',
-    characterDesign: {
-      title: 'Rajasthani Turbaned Sentinel',
-      description: 'A rugged royal guard from the dunes of Thar, featuring an ornate saffron pagdi, majestic mustache curves, and leather armor accents designed for dynamic 3/4 turnarounds.',
-      highlights: ['Custom head turn with 5-angle interpolation', 'Smart bone phoneme mouth chart', 'Layered scarf physics with secondary overlap', 'Bold geometric silhouette'],
-      image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop'
-    },
-    storyboard: {
-      title: 'Action Staging & Dialogue Beats',
-      description: 'A dramatic dialogue delivery as the sentinel spots an approaching storm, drawing his ceremonial talwar with calculated weight.',
-      panels: [
-        { frame: '01 - Wide Stance', note: 'Silhouette against setting desert sun, wind kicking up dust', image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop' },
-        { frame: '02 - Dialogue Start', note: 'Close up on jaw movement with distinct "T" and "O" visemes', image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=600&auto=format&fit=crop' },
-        { frame: '03 - Arm Reach', note: 'Anticipation pose before gripping the hilt', image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop' },
-        { frame: '04 - Blade Unsheath', note: 'Fast smear frame across 2 frames with dynamic arc', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop' }
-      ]
-    },
-    processSteps: [
-      { phase: 'Step 01', title: 'Rough Poses & Beats', description: 'Establishing extreme keyframes and center-of-mass balance.', visualType: 'rough', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=600&auto=format&fit=crop' },
-      { phase: 'Step 02', title: 'Cutout Rig & Bones', description: 'Setting parent-child hierarchy and rotational limits.', visualType: 'rig', image: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=600&auto=format&fit=crop' },
-      { phase: 'Step 03', title: 'Phonetic Lip Sync', description: 'Scrubbing audio wave and keying mouth shapes on vowels/consonants.', visualType: 'sketch', image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=600&auto=format&fit=crop' },
-      { phase: 'Step 04', title: 'Final Lighting & Grain', description: 'Golden hour rim lighting with atmospheric sand dust simulation.', visualType: 'final', image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop' }
-    ],
-    techniques: ['Character Rigging', 'Phoneme Lip-Syncing', 'Key Pose Calibration', 'Arc & Timing Control', 'Film Lighting & Compositing'],
-    videoUrl: 'https://www.youtube-nocookie.com/embed/DXKBdPmjDOI',
-    posterImage: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=1200&auto=format&fit=crop',
-    bannerGradient: 'from-[#e5a93b]/20 via-[#181614] to-[#0a0908]'
-  },
-  {
-    id: 'monsoon-melodies',
-    number: '03',
-    title: 'Monsoon Melodies',
-    subtitle: 'Indian Storytelling & Folklore',
+    title: 'रहस्यमयी लकड़हारा — पिछले जन्म का कर्ज',
+    subtitle: 'Toon Acharya (@ToonAcharya) • 5-Part Moral Series & Breakdown',
     category: 'Indian Storytelling',
-    year: '2025',
-    duration: '1:35',
+    channelTag: '@ToonAcharya',
+    year: '2026',
+    duration: '4:43',
     fps: '24 fps',
-    tags: ['Indian Folklore', 'Traditional Attire', 'Atmospheric Lighting', 'Emotional Storytelling'],
-    shortDescription: 'Focusing on traditional Indian attire, rain-drenched earth aesthetics, and heartfelt visual storytelling celebrating the timeless arrival of the monsoon.',
-    heroQuote: 'Animation steeped in cultural memory — where rain drops fall with the rhythm of classical taals.',
-    concept: 'An evocative short story about a village girl running through the first monsoon downpour to release a paper boat into the courtyard pond. We focused on authentic Indian textile drapes (dupatta and ghagra), rain drop splashes, and evocative monsoon dusk color palettes.',
+    tags: ['Adobe Animate CC', 'Hindi Moral Story', 'Character Rigging', 'Lip-Sync'],
+    shortDescription:
+      'Flagship Indian moral story on @ToonAcharya (4.1K+ story views & 5.3K+ scene breakdown views), following a humble woodcutter confronting mystery and past-life karma.',
+    heroQuote:
+      'Every village fable carries timeless emotion — our job is to let every blink, posture, and pause speak in Hindi.',
+    concept:
+      'Developed both as an atmospheric Hindi animated story and a multi-part educational case study on @ToonAcharya. Built using reusable Adobe Animate CC symbol hierarchies, layered parallax forest scenes, and expressive hand-pose transitions.',
     characterDesign: {
-      title: 'Meera — The Village Free Spirit',
-      description: 'Designed with soft rounded anatomy, energetic posture, and expressive eyes reflecting anticipation. Her indigo and marigold ghagra-choli flows dynamically in the storm wind.',
-      highlights: ['Dynamic dual-tone dupatta flutter', 'Detailed rain droplet interaction', 'Childlike wonder expression sheet', 'Warm earthen color palette'],
-      image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop'
+      title: 'Mohan Kisan & Village Archetypes',
+      description:
+        'Grounded Indian villager proportions with sun-tanned palette, rolled cotton sleeves, shoulder gamcha, and expressive brow/mustache silhouettes designed for clear 3/4 dialogue acting.',
+      highlights: [
+        'Modular front, 3/4, and side-view Adobe Animate symbols',
+        '12+ conversational hand pose swaps for natural Hindi acting',
+        'Dedicated sitting, walking, and 8-frame run cycle libraries',
+        'Consistent costume palettes across all 5 story episodes',
+      ],
+      image: '/images/characters/char-kisan.png',
     },
     storyboard: {
-      title: 'Poetic Atmosphere & Narrative Flow',
-      description: 'Slow poetic camera moves building from dry summer dust to the euphoric explosion of lightning and swirling rain.',
+      title: 'Forest Story Beats & Staging',
+      description:
+        'Key narrative moments from the haunted lakeside encounter, mystical forest warnings, and dramatic climax.',
       panels: [
-        { frame: '01 - The First Drop', note: 'Single raindrop hitting cracked earth in slow-motion', image: 'https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=600&auto=format&fit=crop' },
-        { frame: '02 - The Burst', note: 'Meera rushes onto the veranda, hands open to the sky', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop' },
-        { frame: '03 - Paper Boat', note: 'Floating folded boat ripples the water under lantern light', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop' },
-        { frame: '04 - Rain Dance', note: 'Joyful 360-degree twirl with ghagra expanding into a flower', image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&auto=format&fit=crop' }
-      ]
+        {
+          frame: '01 - Mystical Encounter',
+          note: 'Glowing forest flora and golden bird warning near the lake',
+          image: '/images/projects/jadui-beej.jpg',
+        },
+        {
+          frame: '02 - Ghostly Memory',
+          note: 'Atmospheric riverbank dialogue with translucent spirit reveal',
+          image: '/images/projects/pond-ghost-scene.jpg',
+        },
+        {
+          frame: '03 - Blue Bird Omen',
+          note: 'Tilasmi forest clearing with layered foliage depth',
+          image: '/images/projects/tilasmi-mayna.png',
+        },
+        {
+          frame: '04 - Hand Pose Acting',
+          note: '12-pose conversational hand library mapped to dialogue beats',
+          image: '/images/characters/char-hand-poses.png',
+        },
+      ],
     },
     processSteps: [
-      { phase: '01 Concept', title: 'Folk Color Script', description: 'Developing the emotional color arc from dusty sepia to lush indigo.', visualType: 'color', image: 'https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=600&auto=format&fit=crop' },
-      { phase: '02 Animation', title: 'Fluid Twirl Mechanics', description: 'Hand-animating the rotational volume and fabric delay curves.', visualType: 'rough', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=600&auto=format&fit=crop' },
-      { phase: '03 Effects', title: 'Hand-drawn Rain FX', description: 'Animating 2D splash rings and sliding water droplets on skin.', visualType: 'sketch', image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop' },
-      { phase: '04 Master Comp', title: 'Atmospheric Fog & Grain', description: 'Layering depth fog and warm lantern rim glows.', visualType: 'final', image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=600&auto=format&fit=crop' }
+      {
+        phase: 'Step 01',
+        title: 'Character Pose Sheet',
+        description: 'Standing and cross-legged sitting model sheets rigged in Adobe Animate CC.',
+        visualType: 'rough',
+        image: '/images/characters/char-villager-poses.png',
+      },
+      {
+        phase: 'Step 02',
+        title: '8-Frame Run Cycle',
+        description: 'Calibrated weight shift, arm swing, and dhoti fold follow-through.',
+        visualType: 'sketch',
+        image: '/images/characters/char-run-cycle.png',
+      },
+      {
+        phase: 'Step 03',
+        title: 'Conversational Hands',
+        description: 'Expressive gesture library swapped on beat changes during dialogue.',
+        visualType: 'rig',
+        image: '/images/characters/char-hand-poses.png',
+      },
+      {
+        phase: 'Step 04',
+        title: 'Final Scene Master',
+        description: 'Multi-layer forest background, glow effects, and synced Hindi narration.',
+        visualType: 'final',
+        image: '/images/projects/jadui-beej.jpg',
+      },
     ],
-    techniques: ['Indian Cultural Themes', 'Hand-drawn Water & Rain FX', 'Secondary Cloth Follow-Through', 'Color Scripting', 'Visual Storytelling'],
-    videoUrl: 'https://www.youtube-nocookie.com/embed/DW0_kVMjHGj',
-    posterImage: 'https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=1200&auto=format&fit=crop',
-    bannerGradient: 'from-[#0284c7]/20 via-[#181614] to-[#0a0908]'
+    techniques: [
+      'Adobe Animate CC',
+      'Character Rigging',
+      'Phonetic Hindi Lip-Sync',
+      'Run & Walk Cycles',
+      'Multiplane Forest BG',
+    ],
+    videoUrl: 'https://www.youtube-nocookie.com/embed/tS38Fz0OXXo?rel=0',
+    posterImage: '/images/projects/jadui-beej.jpg',
+    bannerGradient: 'from-[#ff6b35]/20 via-[#181614] to-[#0a0908]',
   },
   {
-    id: 'rhythm-and-poses',
-    number: '04',
-    title: 'Rhythm & Poses',
-    subtitle: 'Experimental Timing & Smear Dynamics',
-    category: 'Experimental Animation',
+    id: 'raja-ka-bhram',
+    number: '03',
+    title: 'राजा का भ्रम — विधि का विधान',
+    subtitle: 'Royal Mythological Drama & 4-Pose Sadhu Production',
+    category: 'Character Animation',
+    channelTag: '@ToonAcharya',
     year: '2026',
-    duration: '0:32',
-    fps: '30 fps',
-    tags: ['Smear Frames', 'Extreme Squash & Stretch', 'Impact Frames', 'Action Timing'],
-    shortDescription: 'High-energy experimentation with extreme visual timing, wild smear frames, dynamic exaggeration, and rhythmic beat synchronization.',
-    heroQuote: 'Breaking the rules of anatomy to find the explosive energy of raw motion.',
-    concept: 'An adrenaline-fueled exercise pushing the limits of 2D animation principles. Inspired by classical martial arts (Kalaripayattu) fused with modern indie anime timing, testing how far a frame can deform without losing its visual punch.',
+    duration: '1:10:00',
+    fps: '24 fps',
+    tags: ['Royal Character Design', 'Magic VFX', 'Storyboarding', '2D Compositing'],
+    shortDescription:
+      'A gripping mythological saga exploring fate, karma, and a king’s pride — combining ornate royal character design, 4-pose Rishi turnarounds, and hand-animated energy FX.',
+    heroQuote:
+      'Can a king rewrite his destiny? Visual contrast between royal gold and eerie shadow sets the emotional stakes.',
+    concept:
+      'Designed to elevate traditional Indian cartoon storytelling with dramatic thumbnail composition, rich costume detailing (crowns, dhotis, sadhu rudraksha), and hand-animated energy sparks.',
     characterDesign: {
-      title: 'The Kinetic Monk',
-      description: 'Minimalist monk silhouette stripped down to pure geometric forces — thick black calligraphic outlines capable of stretching across the entire screen in 1 frame.',
-      highlights: ['Multi-limb speed smears', 'Inverted black-and-white impact flashes', 'Weight shifts with 0-frame ease-outs', 'Calligraphic brush stroke styling'],
-      image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=800&auto=format&fit=crop'
+      title: '4-Pose Acharya Sadhu Turnaround Sheet',
+      description:
+        'Full production model sheet featuring cross-legged meditation, seated dialogue, standing idle, and gesturing poses with consistent saffron dhoti, rudraksha mala, and tilak.',
+      highlights: [
+        '4-pose seated & standing Sadhu production turnaround',
+        'Layered royal crown, angavastram, and beard expressions',
+        'Energy spark & glowing sword FX overlays',
+        'High-contrast YouTube packaging & key art',
+      ],
+      image: '/images/characters/char-sadhu-4pose.png',
     },
     storyboard: {
-      title: 'Impact Choreography',
-      description: 'Rapid-fire cuts exploring high-speed punches, airborne kicks, and dramatic pause-frame holds.',
+      title: 'Destiny & Confrontation Beats',
+      description:
+        'Key narrative moments from the king’s dilemma to the banyan clearing ritual.',
       panels: [
-        { frame: '01 - Stillness', note: 'Zen breathing state with zero movement for 12 frames', image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=600&auto=format&fit=crop' },
-        { frame: '02 - The Dash', note: 'Screen-length horizontal smear lasting 1 frame', image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&auto=format&fit=crop' },
-        { frame: '03 - Impact Hold', note: 'Negative color flash with fractured line shockwave', image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=600&auto=format&fit=crop' },
-        { frame: '04 - Recoil Recovery', note: 'Graceful slow-motion landing with dust swirl', image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop' }
-      ]
+        {
+          frame: '01 - Key Art Reveal',
+          note: 'Destiny, Karma & Fate visual hook with glowing parrot',
+          image: '/images/projects/vidhi-ka-vidhan.png',
+        },
+        {
+          frame: '02 - Sage Ritual',
+          note: 'Confrontation beside the sacred fire and temple backdrop',
+          image: '/images/projects/vidhi-sadhu-king.png',
+        },
+        {
+          frame: '03 - Sword & Magic FX',
+          note: 'Energy arc connecting the talking parrot and royal minister',
+          image: '/images/projects/raja-parrot-scene.jpg',
+        },
+        {
+          frame: '04 - Royal Confrontation',
+          note: 'King confronting demon illusion and destiny trial',
+          image: '/images/projects/raja-ka-bhram.png',
+        },
+      ],
     },
     processSteps: [
-      { phase: '01 Timing Map', title: 'Exposure Sheet Calibration', description: 'Mapping extreme holds on 8s followed by bursts on 1s.', visualType: 'sketch', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=600&auto=format&fit=crop' },
-      { phase: '02 Smears', title: 'Multiple-Limb Smear Art', description: 'Painting elongated speed trails to guide the viewer’s eye.', visualType: 'rough', image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&auto=format&fit=crop' },
-      { phase: '03 Inversions', title: 'Impact Frame Shockwaves', description: 'Designing 2-frame stark monochrome negative bursts.', visualType: 'rig', image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=600&auto=format&fit=crop' },
-      { phase: '04 Master Export', title: 'Dynamic Camera Shake', description: 'Procedural screen shake timed with audio bass drops.', visualType: 'final', image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&auto=format&fit=crop' }
+      {
+        phase: 'Phase 01',
+        title: '4-Pose Sadhu Sheet',
+        description: 'Defining seated, blessing, standing, and dialogue poses for consistent acting.',
+        visualType: 'sketch',
+        image: '/images/characters/char-sadhu-4pose.png',
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Banyan Stage Blocking',
+        description: 'Positioning foreground, midground, and depth-scaled characters.',
+        visualType: 'rough',
+        image: '/images/projects/raja-forest-scene.jpg',
+      },
+      {
+        phase: 'Phase 03',
+        title: 'Magic & Sword FX',
+        description: 'Adding glowing aura particles, lightning arcs, and weapon trails.',
+        visualType: 'color',
+        image: '/images/projects/raja-parrot-scene.jpg',
+      },
+      {
+        phase: 'Phase 04',
+        title: 'Thumbnail & Master Comp',
+        description: 'Final cinematic color grade and high-CTR Hindi story packaging.',
+        visualType: 'final',
+        image: '/images/projects/vidhi-ka-vidhan.png',
+      },
     ],
-    techniques: ['Smear Frame Construction', 'Extreme Squash & Stretch', 'Impact Inversion Frames', 'Rhythmic Beat Sync', 'Experimental Pacing'],
-    videoUrl: 'https://www.youtube-nocookie.com/embed/DWWXpHQDGqP',
-    posterImage: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=1200&auto=format&fit=crop',
-    bannerGradient: 'from-[#e11d48]/20 via-[#181614] to-[#0a0908]'
-  }
+    techniques: [
+      'Mythological Character Art',
+      '2D Magic & Glow FX',
+      'Multi-Character Staging',
+      'Cinematic Key Art',
+      'Dramatic Pacing',
+    ],
+    videoUrl: 'https://www.youtube-nocookie.com/embed/OkMJzjnFtuQ?rel=0',
+    posterImage: '/images/projects/vidhi-ka-vidhan.png',
+    bannerGradient: 'from-[#e5a93b]/20 via-[#181614] to-[#0a0908]',
+  },
+  {
+    id: 'garib-ki-barish',
+    number: '04',
+    title: 'गरीब पाव भाजी वाला & गाँव की बारिश',
+    subtitle: 'Street Food Carts, Monsoon Village Life & Multi-Pose Acting',
+    category: 'Animation Process',
+    channelTag: '@ToonAcharya',
+    year: '2026',
+    duration: '23:00',
+    fps: '24 fps',
+    tags: ['Indian Street BG', 'Weather FX', 'Saree Poses', 'Day-to-Night Lighting'],
+    shortDescription:
+      'Heartfelt rural and street-food Indian stories capturing bustling Pav Bhaji carts, roadside tea stalls, rainstorms, and sunlit rooftops — powered by custom 2D FX and multi-pose sheets.',
+    heroQuote:
+      'Familiar Indian streets, sizzling carts, and monsoon clouds become unforgettable when every gesture feels lived-in.',
+    concept:
+      'Built from dozens of hand-crafted Adobe Animate `.fla` scene setups and custom digital backgrounds covering bustling food carts, bus stops, terrace patios, and rainstorm transitions.',
+    characterDesign: {
+      title: 'Kaveri — Saffron Saree Multi-Pose Sheet',
+      description:
+        'Detailed Indian female character sheet engineered with standing, seated side-angle, and back-view sitting poses for natural village veranda and courtyard storytelling.',
+      highlights: [
+        'Standing, front-sitting, and back-sitting saree poses',
+        'Layered green blouse and marigold-bordered pleats',
+        'Street cart props, steam, rain splash & firelight integration',
+        'Custom painted terrace, bus stop & village alley backgrounds',
+      ],
+      image: '/images/characters/char-heroine-saree.png',
+    },
+    storyboard: {
+      title: 'Environments & Weather Beats',
+      description:
+        'Environmental storytelling across bustling street food carts, monsoon bus stops, and sunlit rooftops.',
+      panels: [
+        {
+          frame: '01 - Village Pav Bhaji Cart',
+          note: 'Lively rural food cart scene with steaming tawa and customers',
+          image: '/images/projects/garib-pav-bhaji.png',
+        },
+        {
+          frame: '02 - City Evening Stall',
+          note: 'Warm lantern-lit street food atmosphere in Mumbai-inspired setting',
+          image: '/images/projects/garib-pav-bhaji-city.png',
+        },
+        {
+          frame: '03 - Tea Shop in Rain',
+          note: 'Bus stop & roadside tea shop with animated rain splashes',
+          image: '/images/projects/garib-ki-barish.png',
+        },
+        {
+          frame: '04 - Sunlit Terrace BG',
+          note: 'Warm painted rooftop pergola & terracotta patio background plate',
+          image: '/images/projects/terrace-bg.png',
+        },
+      ],
+    },
+    processSteps: [
+      {
+        phase: 'Step 01',
+        title: 'Saree Pose Turnaround',
+        description: 'Creating clean sitting and standing references for seamless scene cuts.',
+        visualType: 'rough',
+        image: '/images/characters/char-heroine-saree.png',
+      },
+      {
+        phase: 'Step 02',
+        title: 'Custom BG Painting',
+        description: 'Designing sunlit terraces, street stalls, and cottages for multiplane scenes.',
+        visualType: 'rig',
+        image: '/images/projects/terrace-bg.png',
+      },
+      {
+        phase: 'Step 03',
+        title: '2D Rain & Steam FX',
+        description: 'Animating slanted rain streaks, cooking steam, and ground splash loops.',
+        visualType: 'sketch',
+        image: '/images/projects/thand-mein-barish.png',
+      },
+      {
+        phase: 'Step 04',
+        title: 'Street Story Packaging',
+        description: 'Expressive multi-character thumbnail and synced Hindi episode export.',
+        visualType: 'final',
+        image: '/images/projects/garib-pav-bhaji.png',
+      },
+    ],
+    techniques: [
+      '2D Rain & Steam FX',
+      'Day-to-Night Transitions',
+      'Female Sitting Pose Rig',
+      'Indian Street Environments',
+      'Prop Interaction',
+    ],
+    videoUrl: 'https://www.youtube-nocookie.com/embed/JcdTvEp4GPY?rel=0',
+    posterImage: '/images/projects/garib-pav-bhaji.png',
+    bannerGradient: 'from-[#0284c7]/20 via-[#181614] to-[#0a0908]',
+  },
+  {
+    id: 'premanand-shorts-and-cutout',
+    number: '05',
+    title: 'प्रेमानंद जी 2D & StoryCutout Studio',
+    subtitle: 'Devotional 2D Shorts, Puppet Rigs & Automated Hindi Lip-Sync',
+    category: 'Experimental Animation',
+    channelTag: '@ToonAcharya',
+    year: '2026',
+    duration: '8:58',
+    fps: '30 fps',
+    tags: ['Premanand Ji 2D', 'Shorts & Reels', 'StoryCutout Studio', 'Phonetic Lip-Sync'],
+    shortDescription:
+      'Vertical 9:16 Reels/Shorts and automated puppet studio productions combining devotional storytelling, articulated cutout rigs, and frame-accurate Hindi captions.',
+    heroQuote:
+      'Fusing traditional 2D storytelling discipline with custom puppet rigs and rapid vertical Shorts workflows.',
+    concept:
+      'Built across Toon Acharya’s Premanand Ji Maharaj 2D Shorts tutorials and local puppet pipelines (Antigravity Puppet Studio & StoryCutout Studio) for fast episodic storytelling.',
+    characterDesign: {
+      title: 'Spiritual & Cutout Character Rigs',
+      description:
+        'Clean expressive silhouettes engineered for both Adobe Animate vertical Reels and deterministic multi-part puppet rendering.',
+      highlights: [
+        'Devotional & youth character designs with tilak & clean linework',
+        'Separated body-part cutout rigs with blink & mouth visemes',
+        '8K moonlit village & forest environment plates',
+        'Vertical 9:16 framing built for Instagram Reels & YouTube Shorts',
+      ],
+      image: '/images/characters/char-spiritual-youth.jpg',
+    },
+    storyboard: {
+      title: 'Shorts & Cutout Production Stills',
+      description:
+        'From devotional banyan scenes to StoryCutout QA boards and 8K haunted forests.',
+      panels: [
+        {
+          frame: '01 - Banyan Satsang',
+          note: 'Glowing mandala halo & campfire scene from Premanand Ji 2D tutorial',
+          image: '/images/projects/premanand-scene.jpg',
+        },
+        {
+          frame: '02 - Neeli Roshni QA',
+          note: 'Full multi-scene StoryCutout render overview with Hindi captions',
+          image: '/images/projects/neeli-roshni-overview.jpg',
+        },
+        {
+          frame: '03 - Chandanpur Night',
+          note: 'Moonlit Indian village backdrop for Choukhat Ke Us Paar',
+          image: '/images/projects/choukhat-village-night.png',
+        },
+        {
+          frame: '04 - 8K Forest Pack',
+          note: 'Misty nocturnal jungle environment plates for suspense beats',
+          image: '/images/projects/horror-forest-grid.jpg',
+        },
+      ],
+    },
+    processSteps: [
+      {
+        phase: 'Step 01',
+        title: 'Devotional Scene Staging',
+        description: 'Setting warm halo lighting, campfire glow, and attentive child acting.',
+        visualType: 'color',
+        image: '/images/projects/premanand-scene.jpg',
+      },
+      {
+        phase: 'Step 02',
+        title: 'Cutout Rigging',
+        description: 'Mapping separated torso, head, limbs, and Hindi phoneme mouth shapes.',
+        visualType: 'rig',
+        image: '/images/characters/char-madhav.png',
+      },
+      {
+        phase: 'Step 03',
+        title: 'Timeline & QA Review',
+        description: 'Frame-by-frame motion inspection, subtitle burn-in, and camera zoom.',
+        visualType: 'sketch',
+        image: '/images/projects/neeli-roshni-overview.jpg',
+      },
+      {
+        phase: 'Step 04',
+        title: '9:16 Reels & Shorts',
+        description: 'Packaging crisp vertical hooks for YouTube Shorts and Instagram Reels.',
+        visualType: 'final',
+        image: '/images/projects/chalawa-shorts-grid.jpg',
+      },
+    ],
+    techniques: [
+      'Vertical 9:16 Shorts',
+      'Cutout Puppet Systems',
+      '8K Environment Art',
+      'Automated Lip-Sync QA',
+      'Hindi Caption Design',
+    ],
+    videoUrl: 'https://www.youtube-nocookie.com/embed/DFtDGKD61lM?rel=0',
+    posterImage: '/images/projects/premanand-scene.jpg',
+    bannerGradient: 'from-[#f59e0b]/20 via-[#181614] to-[#0a0908]',
+  },
 ];
 
 export const CHARACTERS_GALLERY: CharacterItem[] = [
   {
-    id: 'char-krishna',
-    name: 'Bal Gopala',
-    archetype: 'The Divine Flute Player',
+    id: 'char-tantrik',
+    name: 'Tantrik Mystic',
+    archetype: 'Horror & Supernatural Antagonist',
+    category: 'Horror & Modern',
+    tagline: 'Piercing gaze, rudraksha mala, and dark occult tension.',
+    description:
+      'Signature horror character portrait from Scary Crow productions featuring kohl-rimmed eyes, crimson vertical tilak, curled mustache, and rudraksha beads.',
+    lore: 'Central figure in Kaala Chakra and Kaale Tantra Mein Kaid Radio on @ScaryCrow-v8v.',
+    specs: {
+      rigBones: 'Facial Expression Rig',
+      keyPoses: 'Close-Up & 3/4 Horror',
+      turnaround: 'Portrait & Half-Body',
+    },
+    image: '/images/characters/char-tantrik.png',
+    accentColor: '#e11d48',
+  },
+  {
+    id: 'char-sadhu-4pose',
+    name: 'Acharya Rishi — 4-Pose Sheet',
+    archetype: 'The Wandering Sage',
     category: 'Mythological',
-    tagline: 'Joyful, playful and eternally youthful.',
-    description: 'A stylized 2D character exploration highlighting joyful eye micro-expressions, adorned peacock feather crown, and flowing yellow silk attire.',
-    lore: 'Inspired by childhood folklore of Vrindavan, celebrating mischief, pastoral beauty, and musical transcendence.',
+    tagline: 'Full seated meditation, dialogue, standing, and blessing turnarounds.',
+    description:
+      'Complete 4-pose production model sheet with saffron-gold dhoti, rudraksha beads, jata top-knot, and sandalwood tilak for seamless scene switching.',
+    lore: 'Engineered for mythological episodes and Vidhi Ka Vidhan storytelling.',
     specs: {
-      rigBones: '42 Smart Bones',
-      keyPoses: '18 Expression Visemes',
-      turnaround: '5-Angle 360°'
+      rigBones: '4-Pose Production Sheet',
+      keyPoses: 'Meditate, Talk, Idle, Bless',
+      turnaround: 'Seated & Standing 3/4',
     },
-    image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=700&auto=format&fit=crop',
-    accentColor: '#ff6b35'
+    image: '/images/characters/char-sadhu-4pose.png',
+    accentColor: '#f59e0b',
   },
   {
-    id: 'char-rajput',
-    name: 'Rana — The Fortress Sentinel',
-    archetype: 'The Desert Guardian',
-    category: 'Traditional',
-    tagline: 'Honor carved in stone, loyalty tempered in sand.',
-    description: 'A bold, angular character design featuring a royal crimson turban, twirled mustache, and ceremonial armor etched with Indian motifs.',
-    lore: 'Rooted in the historic forts of Rajasthan, embodying valor, watchful guardianship, and disciplined strength.',
+    id: 'char-reporter',
+    name: 'Ananya — Investigative Reporter',
+    archetype: 'Modern Urban Protagonist',
+    category: 'Horror & Modern',
+    tagline: 'Sharp, fearless, and ready to uncover hidden mysteries.',
+    description:
+      'Contemporary 2D character design in a crimson trench coat, dark trousers, and satchel bag — built for urban thrillers and modern mystery narratives.',
+    lore: 'Designed for Scary Crow & modern investigative story arcs.',
     specs: {
-      rigBones: '58 Dynamic Bones',
-      keyPoses: '24 Combat & Stance Poses',
-      turnaround: 'Full 3D Parallax Rig'
+      rigBones: 'Full-Body Coat & Satchel',
+      keyPoses: 'Walk, Investigate & Talk',
+      turnaround: '3/4 Full Figure',
     },
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=700&auto=format&fit=crop',
-    accentColor: '#e5a93b'
+    image: '/images/characters/char-reporter.png',
+    accentColor: '#dc2626',
   },
   {
-    id: 'char-kathakali',
-    name: 'Rudra — The Stage Deity',
-    archetype: 'Folk Theatre Performer',
-    category: 'Folk',
-    tagline: 'Dramatic facial expressions painted with primal emotion.',
-    description: 'A hyper-expressive character design paying tribute to Kathakali dance-drama, with distinctive green Paccha makeup and massive layered crown.',
-    lore: 'Celebrating the ancient storytelling traditions of Kerala, where every eye flicker and hand mudra narrates an epic.',
+    id: 'char-inspector',
+    name: 'Inspector Vikram',
+    archetype: 'Law & Investigation Lead',
+    category: 'Horror & Modern',
+    tagline: 'Disciplined khaki uniform, resolute jaw, and steady command.',
+    description:
+      'Detailed Indian police inspector character design with peaked cap, shoulder stars, lanyard, and authoritative posture for crime & horror investigations.',
+    lore: 'Supports dramatic interrogation and mystery-resolution scenes in Hindi animated thrillers.',
     specs: {
-      rigBones: '64 Expressive Facial Nodes',
-      keyPoses: '9 Navarasa Emotions',
-      turnaround: 'Frontal & Dramatic 3/4'
+      rigBones: 'Full Uniform Cutout Rig',
+      keyPoses: 'Command, Point & Walk',
+      turnaround: '3/4 Hero View',
     },
-    image: 'https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?q=80&w=700&auto=format&fit=crop',
-    accentColor: '#10b981'
+    image: '/images/characters/char-inspector.png',
+    accentColor: '#d97706',
   },
   {
-    id: 'char-meera',
-    name: 'Meera — The Monsoon Seeker',
-    archetype: 'The Village Dreamer',
+    id: 'char-narrator',
+    name: 'Katha Narrator',
+    archetype: 'Modern Story Host',
+    category: 'Horror & Modern',
+    tagline: 'Cool, confident voice guiding the audience through every twist.',
+    description:
+      'Stylized modern narrator in olive polo, khaki chinos, and dark shades — crafted for story intros, hooks, and modern drama episodes.',
+    lore: 'Bridges modern Indian storytelling with crisp vector linework.',
+    specs: {
+      rigBones: 'Full Limb IK Rig',
+      keyPoses: 'Intro, Point & Idle',
+      turnaround: '3/4 Standing',
+    },
+    image: '/images/characters/char-narrator.png',
+    accentColor: '#10b981',
+  },
+  {
+    id: 'char-kaveri-saree',
+    name: 'Kaveri — Saree Pose Sheet',
+    archetype: 'Multi-Pose Heroine Study',
     category: 'Female',
-    tagline: 'Dancing with the winds of the first rain.',
-    description: 'An organic, free-flowing female character design with fluttering indigo dupatta, braided hair with jasmine flowers, and big curious eyes.',
-    lore: 'A symbol of rural innocence, curiosity, and deep emotional harmony with nature’s monsoon cycles.',
+    tagline: 'Standing, front-sitting, and back-angle cuts on one model sheet.',
+    description:
+      'Full 3-pose character sheet in marigold-saffron saree and deep green blouse, created for Adobe Animate CC sitting-pose tutorials and moral dramas.',
+    lore: 'Featured in Toon Acharya’s popular sitting-pose animation guides.',
     specs: {
-      rigBones: '36 Cloth & Hair Bones',
-      keyPoses: '16 Joy & Running Poses',
-      turnaround: '360° Dance Turn'
+      rigBones: '3-Angle Pose Library',
+      keyPoses: 'Stand, Front Sit & Back Sit',
+      turnaround: 'Front, 3/4 & Back',
     },
-    image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=700&auto=format&fit=crop',
-    accentColor: '#0284c7'
+    image: '/images/characters/char-heroine-saree.png',
+    accentColor: '#ff6b35',
   },
   {
-    id: 'char-guru',
-    name: 'Acharya — The Storyteller',
-    archetype: 'The Wise Mentor',
+    id: 'char-maroon-sari',
+    name: 'Savita — Maroon Saree',
+    archetype: 'Village Mother & Homemaker',
+    category: 'Female',
+    tagline: 'Graceful everyday realism in warm traditional folds.',
+    description:
+      'Clean vector female character in deep maroon saree, mustard blouse, silver jhumkas, and braided hair — built for family and emotional scenes.',
+    lore: 'Core cast archetype across Toon Acharya family and village stories.',
+    specs: {
+      rigBones: 'Saree Drape & Hair Rig',
+      keyPoses: 'Dialogue, Sit & Care',
+      turnaround: '3/4 Full Figure',
+    },
+    image: '/images/characters/char-maroon-sari.png',
+    accentColor: '#be123c',
+  },
+  {
+    id: 'char-green-salwar',
+    name: 'Meera — Green Salwar',
+    archetype: 'Young Village / Town Lead',
+    category: 'Female',
+    tagline: 'Expressive posture, braided hair, and natural dupatta drape.',
+    description:
+      'Versatile young female character wearing an olive-green kurta and dark salwar kameez, engineered for fluid walk cycles and dialogue acting.',
+    lore: 'Used across modern village dramas and suspense shorts.',
+    specs: {
+      rigBones: 'Dupatta & Braid Rig',
+      keyPoses: 'Walk, React & Converse',
+      turnaround: '3/4 Standing',
+    },
+    image: '/images/characters/char-green-salwar.png',
+    accentColor: '#65a30d',
+  },
+  {
+    id: 'char-mohan-kisan',
+    name: 'Mohan Kisan',
+    archetype: 'The Honest Village Farmer',
     category: 'Traditional',
-    tagline: 'Keeper of ancient parables and animator of ideas.',
-    description: 'An elder character with flowing white beard, brass spectacles, and traditional khadi shawl, holding a quill that animates drawings into life.',
-    lore: 'The namesake of the "Toon Acharya" universe — representing guidance, animation education, and generational wisdom.',
+    tagline: 'Hardworking, humble, and rooted in Indian soil.',
+    description:
+      'Signature rural protagonist featuring a weathered cotton kurta with stitched patches, red-checkered shoulder gamcha, and folded dhoti.',
+    lore: 'Lead character across Toon Acharya moral stories and village fables.',
     specs: {
-      rigBones: '48 Expressive Beard & Hand Rig',
-      keyPoses: '20 Teaching & Story Gestures',
-      turnaround: '3-Point Perspective'
+      rigBones: 'Adobe Animate Symbol Rig',
+      keyPoses: '18+ Dialogue & Sitting',
+      turnaround: 'Front, 3/4 & Side',
     },
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=700&auto=format&fit=crop',
-    accentColor: '#d97706'
+    image: '/images/characters/char-kisan.png',
+    accentColor: '#ff6b35',
   },
   {
-    id: 'char-kalarikid',
-    name: 'Veer — The Kinetic Prodigy',
-    archetype: 'Experimental Warrior',
-    category: 'Experimental',
-    tagline: 'Speed so swift it breaks the line of the frame.',
-    description: 'A dynamic modern-traditional hybrid fighter character built specifically for extreme smear frames, acrobatic leaps, and shockwave impacts.',
-    lore: 'An experimental character exploring high-speed movement inspired by Kalaripayattu martial traditions.',
+    id: 'char-mukhiya',
+    name: 'Sarpanch Mukhiya',
+    archetype: 'The Village Authority',
+    category: 'Traditional',
+    tagline: 'Commanding presence wrapped in heritage attire.',
+    description:
+      'Regal village elder wearing a crimson-gold striped pagdi, embroidered ivory kurta, plaid angavastram shawl, and bold curved mustache.',
+    lore: 'Represents panchayat wisdom and proud landowners in classic Indian folk dramas.',
     specs: {
-      rigBones: '32 Smear & Distortion Rig',
-      keyPoses: '30 Combat Extreme Beats',
-      turnaround: 'Dynamic Action Turn'
+      rigBones: 'Layered Turban & Shawl',
+      keyPoses: '16 Authority Gestures',
+      turnaround: '3/4 Hero & Profile',
     },
-    image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=700&auto=format&fit=crop',
-    accentColor: '#e11d48'
-  }
+    image: '/images/characters/char-mukhiya.png',
+    accentColor: '#e5a93b',
+  },
+  {
+    id: 'char-purple-turban',
+    name: 'Ramu Kaka',
+    archetype: 'Senior Village Elder',
+    category: 'Folk',
+    tagline: 'Wise eyes, violet pagdi, and decades of village stories.',
+    description:
+      'Detailed elder villager in charcoal kurta, crisp white dhoti, and deep purple turban — ready for panchayat and chaupal dialogue scenes.',
+    lore: 'Key supporting elder in village moral and mystery episodes.',
+    specs: {
+      rigBones: 'Head & Mustache Rig',
+      keyPoses: '14 Storytelling Poses',
+      turnaround: '3/4 Standing',
+    },
+    image: '/images/characters/char-purple-turban.png',
+    accentColor: '#9333ea',
+  },
+  {
+    id: 'char-run-cycle',
+    name: '8-Frame Run Cycle',
+    archetype: 'Locomotion & Timing Study',
+    category: 'Experimental',
+    tagline: 'Contact, down, pass, and airborne frames calibrated at 24fps.',
+    description:
+      'Complete 8-frame cartoon run-cycle sprite sheet demonstrating overlapping dhoti folds, gamcha drag, and crisp silhouette readability.',
+    lore: 'Used in Toon Acharya’s Run Effect Animation tutorial and Shorts series (#day50).',
+    specs: {
+      rigBones: '8-Frame Cycle Loop',
+      keyPoses: 'Contact / Pass / Peak',
+      turnaround: 'Profile Locomotion',
+    },
+    image: '/images/characters/char-run-cycle.png',
+    accentColor: '#f59e0b',
+  },
 ];
 
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     step: '01',
     title: 'IDEA',
-    subtitle: 'Concept, Lore & Cultural Research',
-    tagline: 'Finding the spark in Indian heritage and character psychology.',
-    description: 'Every project begins not on the computer, but in notebooks and visual research. We gather cultural references, traditional motifs, textiles, and emotional story beats before drawing a single frame.',
+    subtitle: 'Script, Moral Arc & Horror Hooks',
+    tagline: 'Finding the emotional or suspense hook before drawing a single frame.',
+    description:
+      'Every project begins with story beats — whether a 34-minute Hindi horror episode on @ScaryCrow-v8v, a moral fable on @ToonAcharya, or a studio brief at Veyomint.',
     breakdown: [
-      'Story premise & character motivations',
-      'Indian cultural research & visual references',
-      'Moodboards and color script palettes',
-      'Audio & dialogue script staging'
+      'Story premise, suspense twists & moral resolution',
+      'Indian cultural research & village/horror references',
+      'High-contrast thumbnail key art planning',
+      'Voiceover script & dialogue timing cues',
     ],
     visualType: 'idea',
-    interactiveLabel: 'Concept Moodboard'
+    interactiveLabel: 'Concept & Thumbnail Key Art',
   },
   {
     step: '02',
     title: 'SKETCH',
-    subtitle: 'Dynamic Thumbnails & Storyboarding',
-    tagline: 'Choreographing camera beats and lines of action.',
-    description: 'Translating the written idea into quick thumbnail storyboards. Here we define the camera focal length, character eye-lines, emotional framing, and key timing pacing.',
+    subtitle: 'Storyboarding & Line of Action',
+    tagline: 'Translating written scripts into clear camera framing and staging.',
+    description:
+      'Blocking key storyboards and scene layouts in Adobe Animate CC. Defining camera focal depth, character eye-lines, and dramatic silhouettes before clean-up begins.',
     breakdown: [
-      'Loose thumbnail passes for silhouette clarity',
-      'Line of action & dynamic staging',
-      'Exposure sheet (X-sheet) timing notes',
-      'Cinematic shot transitions'
+      'Thumbnail storyboards for silhouette clarity',
+      'Line of action & conversational blocking',
+      'Exposure sheet timing & hold calibration',
+      'Foreground, midground & sky layer separation',
     ],
     visualType: 'sketch',
-    interactiveLabel: 'Storyboard Frame'
+    interactiveLabel: 'Storyboard Blocking',
   },
   {
     step: '03',
     title: 'CHARACTER',
-    subtitle: 'Turnarounds & Model Sheets',
-    tagline: 'Engineering appeal, anatomy, and personality.',
-    description: 'Designing the final character asset with precise turnarounds (Front, 3/4, Profile, Back), proportion charts, and expression sheets so the character stays on-model in every shot.',
+    subtitle: 'Multi-Pose Sheets & Turnarounds',
+    tagline: 'Engineering appeal, attire accuracy, and pose flexibility.',
+    description:
+      'Preparing clean character assets across standing, sitting, meditating, and back-view variants so every shot stays 100% on-model.',
     breakdown: [
-      '360° turnaround model sheets',
-      'Facial expression viseme matrices',
-      'Clean vector linework with tapered weight',
-      'Authentic costume layering & palettes'
+      '4-pose Sadhu & 3-angle Saree turnaround sheets',
+      'Authentic Indian attire (saree, dhoti, pagdi, uniform)',
+      '12+ conversational hand-pose symbol swaps',
+      'Consistent color palettes & crisp ink outlines',
     ],
     visualType: 'character',
-    interactiveLabel: 'Model Sheet'
+    interactiveLabel: 'Multi-Pose Model Sheet',
   },
   {
     step: '04',
     title: 'RIG',
-    subtitle: 'Bone Hierarchy & Smart Deformers',
-    tagline: 'Giving the vector puppet biological weight and elasticity.',
-    description: 'Building custom cutout rigs with smart bones, target constraints, and smooth mesh deformers. This enables rapid posing, believable cloth physics, and automated secondary follow-through.',
+    subtitle: 'Adobe Animate Symbols & Cutout Hierarchy',
+    tagline: 'Building flexible puppets ready for fast episodic production.',
+    description:
+      'Organizing nested graphic symbols, pivot points, and cutout hierarchies in Adobe Animate CC so arms, hands, blinks, and cloth react cleanly without breaking anatomy.',
     breakdown: [
-      'Inverse Kinematics (IK) limb rigging',
-      'Smart bone dials for eye blinks & jaw rotations',
-      'Cloth overlap & hair wind secondary nodes',
-      'Smooth vector patch point-level deformation'
+      'Pivot-calibrated limb & torso symbol hierarchy',
+      'Eye blink, brow, and expression switch layers',
+      'Prop attachment points (lanterns, radios, amulets)',
+      '8-frame walk & run cycle reusable assets',
     ],
     visualType: 'rig',
-    interactiveLabel: 'Rig Skeleton'
+    interactiveLabel: 'Animate CC Symbol Rig',
   },
   {
     step: '05',
     title: 'ANIMATE',
-    subtitle: 'Posing, In-Betweens & Phoneme Lip Sync',
-    tagline: 'Infusing soul, weight, and timing into every motion.',
-    description: 'The magic happens here: key poses are timed, breakdown frames sculpt the weight and arcs, and phonetic lip-sync is mapped precisely to Hindi and English dialogue waveforms.',
+    subtitle: 'Acting, Cycles & Hindi Phonetic Lip-Sync',
+    tagline: 'Infusing weight, hand acting, and dialogue timing into every frame.',
+    description:
+      'Animating body mechanics, hand poses during conversations, run cycles, and precise mouth visemes scrubbed directly against Hindi and English audio tracks.',
     breakdown: [
-      'Extreme keyframe posing on 1s and 2s',
-      'Spacing curves & acceleration easing',
-      'Precise audio scrubbing & phoneme mapping',
-      'Smear frames for ultra-fast motion punch'
+      'Dialogue lip-sync mouth movement calibration',
+      'Conversational hand gestures & head tilts',
+      'Run cycles, sitting transitions & smear timing',
+      'Subtle blink rhythm & breathing micro-motion',
     ],
     visualType: 'animate',
-    interactiveLabel: 'Timeline & Lip-Sync'
+    interactiveLabel: 'Run Cycle & Hand Acting',
   },
   {
     step: '06',
     title: 'FINAL',
-    subtitle: 'Compositing, Grain & Cinematic Grade',
-    tagline: 'Polishing the frames into a cinematic masterpiece.',
-    description: 'Bringing all visual layers together: hand-painted watercolor or digital backgrounds, atmospheric particle dust, volumetric rim lighting, film grain, and final audio mastering.',
+    subtitle: 'Lighting, VFX & Multi-Channel Master',
+    tagline: 'Polishing scenes with atmosphere, sound, and cinematic finish.',
+    description:
+      'Layering rain splashes, fire glow, magic sparks, haunted crimson lighting, Hindi subtitles, and stereo audio mixes for crisp YouTube and Instagram Reels exports.',
     breakdown: [
-      'Multiplane camera depth of field',
-      'Hand-crafted light bloom & rim lighting',
-      'Subtle 35mm film grain & lens dust',
-      'Color grading tuned for warm cinematic glow'
+      'Day-to-night sky & horror rim-light transitions',
+      'Rain droplets, firelight & haunted glow FX',
+      'Synced narration, SFX & background score',
+      'YouTube 16:9 & Reels/Shorts 9:16 master exports',
     ],
     visualType: 'final',
-    interactiveLabel: 'Final Composite'
-  }
+    interactiveLabel: 'Final Composited Master',
+  },
 ];
 
 export const YOUTUBE_VIDEOS: YoutubeVideo[] = [
   {
-    id: 'yt-1',
-    title: 'How I Animate Indian Characters in 2D (Step-by-Step Breakdown)',
-    category: 'Full Workflow',
-    duration: '14:20',
-    views: 'YouTube Showcase',
-    description: 'Watch the entire process from initial pencil sketch to final composited 2D scene, explaining Indian character costume design and dynamic cloth physics.',
-    thumbnail: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=800&auto=format&fit=crop',
-    videoUrl: 'https://www.youtube.com/@toonacharya',
-    badge: 'Featured Video'
+    id: 'scary-chalawa',
+    youtubeId: 'YfWSIVbwI0M',
+    channel: 'Scary Crow',
+    title: 'छलावा | Chalawa | Horror Story | Scary Crow | 18+ Adult Horror Story',
+    category: 'Horror Film',
+    duration: '34:07',
+    views: '456K views',
+    published: '2 months ago',
+    description:
+      'Viral flagship Hindi horror story on @ScaryCrow-v8v with 456,000+ views — suspenseful village storytelling, eerie atmosphere, and 2D character acting.',
+    thumbnail: '/images/projects/chalawa-shorts-grid.jpg',
+    videoUrl: 'https://www.youtube.com/watch?v=YfWSIVbwI0M',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/YfWSIVbwI0M?rel=0',
+    badge: '456K+ Views • Viral Hit',
   },
   {
-    id: 'yt-2',
-    title: '2D Character Rigging vs Frame-by-Frame: Which Should You Use?',
-    category: 'Technique',
-    duration: '11:45',
-    views: 'YouTube Tutorial',
-    description: 'A deep-dive comparison between puppet cutout rigging and traditional hand-drawn animation for indie creators.',
-    thumbnail: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=800&auto=format&fit=crop',
-    videoUrl: 'https://www.youtube.com/@toonacharya',
+    id: 'scary-dukaan',
+    youtubeId: '0WdWz3bkcSU',
+    channel: 'Scary Crow',
+    title: 'दुकान की आखिरी रात | Hindi Horror Stories | Village Horror Story',
+    category: 'Horror Film',
+    duration: '11:53',
+    views: '5.4K views',
+    published: '8 days ago',
+    description:
+      'Chilling late-night village shop encounter featuring tense dialogue staging, eerie lighting, and suspenseful sound design.',
+    thumbnail: '/images/projects/choukhat-village-night.png',
+    videoUrl: 'https://www.youtube.com/watch?v=0WdWz3bkcSU',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/0WdWz3bkcSU?rel=0',
+    badge: '5.4K Views • New',
   },
   {
-    id: 'yt-3',
-    title: 'Animating Expressive Eye Blinks & Smooth Dialogue Lip Sync',
-    category: 'Masterclass',
-    duration: '09:15',
-    views: 'YouTube Guide',
-    description: 'Mastering facial micro-expressions, phonetic mouth charts, and emotional timing in 2D character animation.',
-    thumbnail: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop',
-    videoUrl: 'https://www.youtube.com/@toonacharya',
-  }
+    id: 'scary-kaala-chakra',
+    youtubeId: 'OOV5vpw0Opc',
+    channel: 'Scary Crow',
+    title: 'काला चक्र | Kaala Chakra | Psychological Suspense Horror Story',
+    category: 'Horror Film',
+    duration: '49:55',
+    views: '557 views',
+    published: '1 month ago',
+    description:
+      'Feature-length 50-minute psychological horror narrative centered around a cursed amulet and dark tantric mystery.',
+    thumbnail: '/images/projects/scary-kaala-chakra.png',
+    videoUrl: 'https://www.youtube.com/watch?v=OOV5vpw0Opc',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/OOV5vpw0Opc?rel=0',
+    badge: '49:55 Feature',
+  },
+  {
+    id: 'scary-radio',
+    youtubeId: 'gO5oB5gldNw',
+    channel: 'Scary Crow',
+    title: 'काले तंत्र में कैद रेडियो | Horror Stories | Scary Crow',
+    category: 'Horror Film',
+    duration: '25:02',
+    views: '829 views',
+    published: '1 month ago',
+    description:
+      'Supernatural horror tale of a possessed vintage radio trapping voices inside dark occult rituals.',
+    thumbnail: '/images/projects/scary-kaala-tantra-radio.png',
+    videoUrl: 'https://www.youtube.com/watch?v=gO5oB5gldNw',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/gO5oB5gldNw?rel=0',
+  },
+  {
+    id: 'yt-scene-making',
+    youtubeId: 'OkMJzjnFtuQ',
+    channel: 'Toon Acharya',
+    title: 'How to Create Story Scene रहस्यमयी लकड़हारा | Step by Step Tutorial',
+    category: 'Full Breakdown',
+    duration: '1:10:00',
+    views: '5.3K views',
+    published: '8 months ago',
+    description:
+      'Complete 70-minute behind-the-scenes Adobe Animate CC walkthrough showing how an entire Hindi moral story scene is staged and animated.',
+    thumbnail: '/images/projects/vidhi-ka-vidhan.png',
+    videoUrl: 'https://www.youtube.com/watch?v=OkMJzjnFtuQ',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/OkMJzjnFtuQ?rel=0',
+    badge: '5.3K Views • Top Tutorial',
+  },
+  {
+    id: 'yt-lakadhara-story',
+    youtubeId: 'tS38Fz0OXXo',
+    channel: 'Toon Acharya',
+    title: 'रहस्यमई लकड़हारा और पिछले जन्म का कर्ज | Hindi Kahani | Moral Story',
+    category: 'Animated Story',
+    duration: '04:43',
+    views: '4.1K views',
+    published: '7 months ago',
+    description:
+      'Full 2D animated Hindi moral story on @ToonAcharya exploring karmic debt, forest mystery, and expressive village character acting.',
+    thumbnail: '/images/projects/jadui-beej.jpg',
+    videoUrl: 'https://www.youtube.com/watch?v=tS38Fz0OXXo',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/tS38Fz0OXXo?rel=0',
+    badge: '4.1K Views • Story',
+  },
+  {
+    id: 'yt-hand-poses',
+    youtubeId: '9XghiwuLy84',
+    channel: 'Toon Acharya',
+    title: 'How to Animate Hand Poses During Conversations in 2D Animation',
+    category: 'Character Acting',
+    duration: '18:00',
+    views: '2.8K views',
+    published: '2 months ago',
+    description:
+      'Beginner-friendly guide on using expressive hand pose swaps and natural arm arcs during 2D character dialogues.',
+    thumbnail: '/images/characters/char-hand-poses.png',
+    videoUrl: 'https://www.youtube.com/watch?v=9XghiwuLy84',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/9XghiwuLy84?rel=0',
+    badge: '2.8K Views',
+  },
+  {
+    id: 'yt-sitting-pose',
+    youtubeId: 'IJqE9_qdoCU',
+    channel: 'Toon Acharya',
+    title: 'How to Make Sitting Pose in Adobe Animate CC | बैठाने वाला Animation',
+    category: 'Character Rigging',
+    duration: '07:53',
+    views: '818 views',
+    published: '8 months ago',
+    description:
+      'Clean workflow for transitioning a standing 2D village character into a grounded sitting pose inside Adobe Animate CC.',
+    thumbnail: '/images/projects/tut-sitting-pose.jpg',
+    videoUrl: 'https://www.youtube.com/watch?v=IJqE9_qdoCU',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/IJqE9_qdoCU?rel=0',
+  },
+  {
+    id: 'yt-money-anim',
+    youtubeId: 'fNmMQozXD_E',
+    channel: 'Toon Acharya',
+    title: 'Character Ko Paisa Dete Hue Animation Kaise Banaye | Step by Step Hindi',
+    category: 'Prop Interaction',
+    duration: '12:31',
+    views: '661 views',
+    published: '8 months ago',
+    description:
+      'Practical character-to-character prop handoff animation tutorial demonstrating hand layering, timing, and grip alignment.',
+    thumbnail: '/images/projects/tut-money-anim.jpg',
+    videoUrl: 'https://www.youtube.com/watch?v=fNmMQozXD_E',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/fNmMQozXD_E?rel=0',
+  },
+  {
+    id: 'yt-premanand-shorts',
+    youtubeId: 'DFtDGKD61lM',
+    channel: 'Toon Acharya',
+    title: 'YouTube Shorts & Instagram Reels Kaise Banaye? | Premanand Ji Maharaj 2D',
+    category: 'Shorts & Reels',
+    duration: '08:58',
+    views: '275 views',
+    published: '1 month ago',
+    description:
+      'Creating high-retention 2D animated vertical Shorts and Instagram Reels with clean framing and devotional storytelling.',
+    thumbnail: '/images/projects/premanand-scene.jpg',
+    videoUrl: 'https://www.youtube.com/watch?v=DFtDGKD61lM',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/DFtDGKD61lM?rel=0',
+  },
 ];
 
 export const INSTAGRAM_POSTS: InstagramPost[] = [
   {
-    id: 'post-1',
-    title: 'Traditional 2D Expressions',
-    caption: 'Exploring subtle eyebrow raises and smile anticipation for upcoming short animation. ✍️✨',
-    date: 'Recent Post',
-    url: 'https://www.instagram.com/p/DXre1qcAF3C/',
-    category: 'Character Study',
-    image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=600&auto=format&fit=crop'
+    id: 'ig-1',
+    shortcode: 'Dgu2EonA4fW',
+    kind: 'reel',
+    title: 'Toon Acharya Animated Reel',
+    caption: '2D character storytelling, dialogue pacing, and Indian visual craft in vertical 9:16 format.',
+    date: 'Dec 09, 2026',
+    url: 'https://www.instagram.com/toonacharya/reel/Dgu2EonA4fW/',
+    embedUrl: 'https://www.instagram.com/reel/Dgu2EonA4fW/embed/',
+    category: 'Instagram Reel',
+    image: '/images/projects/vidhi-ka-vidhan.png',
   },
   {
-    id: 'post-2',
-    title: 'Desert Sentinel Rig Test',
-    caption: 'Testing 3/4 head rotation and smart bone turban physics. Ready for action scenes!',
-    date: 'Recent Post',
-    url: 'https://www.instagram.com/p/DXKBdPmjDOI/',
-    category: 'Rigging Breakdown',
-    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=600&auto=format&fit=crop'
+    id: 'ig-2',
+    shortcode: 'DfhaAhJzxSb',
+    kind: 'reel',
+    title: 'Hindi Cartoon Scene Reel',
+    caption: 'Expressive 2D animation clip from the @toonacharya sketchbook and production timeline.',
+    date: 'Nov 09, 2026',
+    url: 'https://www.instagram.com/toonacharya/reel/DfhaAhJzxSb/',
+    embedUrl: 'https://www.instagram.com/reel/DfhaAhJzxSb/embed/',
+    category: '2D Storytelling',
+    image: '/images/projects/garib-pav-bhaji.png',
   },
   {
-    id: 'post-3',
-    title: 'Monsoon Rain Droplet FX',
-    caption: 'Hand-animating 2D splash rings on 1s. The hypnotic magic of traditional timing. 🌧️',
-    date: 'Recent Post',
-    url: 'https://www.instagram.com/p/DW0_kVMjHGj/',
-    category: 'FX Animation',
-    image: 'https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=600&auto=format&fit=crop'
+    id: 'ig-3',
+    shortcode: 'DeOOxgguyWO',
+    kind: 'p',
+    title: 'Toon Acharya Studio Post',
+    caption: 'Behind-the-scenes animation craft, character setup, and community updates from @toonacharya.',
+    date: 'Oct 07, 2026',
+    url: 'https://www.instagram.com/toonacharya/p/DeOOxgguyWO/',
+    embedUrl: 'https://www.instagram.com/p/DeOOxgguyWO/embed/',
+    category: 'Studio Update',
+    image: '/images/toon-acharya-hero.jpg',
   },
   {
-    id: 'post-4',
-    title: 'High-Speed Action Smears',
-    caption: 'When 24fps feels too slow, you break the anatomy with wild smear frames. ⚡🔥',
-    date: 'Recent Post',
-    url: 'https://www.instagram.com/p/DWWXpHQDGqP/',
-    category: 'Smear Frames',
-    image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&auto=format&fit=crop'
-  }
+    id: 'ig-4',
+    shortcode: 'DXre1qcAF3C',
+    kind: 'reel',
+    title: 'Character Acting & Motion Reel',
+    caption: 'Frame-by-frame motion timing and character expression study shared on @toonacharya.',
+    date: 'Apr 28, 2026',
+    url: 'https://www.instagram.com/toonacharya/reel/DXre1qcAF3C/',
+    embedUrl: 'https://www.instagram.com/reel/DXre1qcAF3C/embed/',
+    category: 'Animation Study',
+    image: '/images/projects/scary-kaala-chakra.png',
+  },
+  {
+    id: 'ig-5',
+    shortcode: 'Dguz9KVAfB3',
+    kind: 'reel',
+    title: 'Mythology & Moral Hook Reel',
+    caption: 'Short-form visual hook crafted for Instagram Reels and YouTube Shorts.',
+    date: 'Dec 09, 2026',
+    url: 'https://www.instagram.com/toonacharya/reel/Dguz9KVAfB3/',
+    embedUrl: 'https://www.instagram.com/reel/Dguz9KVAfB3/embed/',
+    category: 'Story Hook',
+    image: '/images/projects/raja-ka-bhram.png',
+  },
+  {
+    id: 'ig-6',
+    shortcode: 'DXKBdPmjDOI',
+    kind: 'reel',
+    title: 'Animate CC Workflow Clip',
+    caption: 'Rigging, posing, and scene lighting breakdown straight from the Adobe Animate workspace.',
+    date: 'Apr 15, 2026',
+    url: 'https://www.instagram.com/toonacharya/reel/DXKBdPmjDOI/',
+    embedUrl: 'https://www.instagram.com/reel/DXKBdPmjDOI/embed/',
+    category: 'BTS Workflow',
+    image: '/images/projects/scary-kaala-tantra-radio.png',
+  },
 ];
 
 export const TOOLKIT_CATEGORIES = [
   {
     title: '2D Animation & Craft',
-    description: 'Frame-by-frame timing, weight distribution, and character acting.',
+    description: 'Body mechanics, expressive acting, and production-grade timing.',
     skills: [
-      { name: '2D Character Animation', level: 'Mastery', highlight: 'Fluid weight & organic pacing' },
-      { name: 'Frame-by-Frame Linework', level: 'Core Craft', highlight: 'Hand-drawn soul & micro-expressions' },
-      { name: 'Character Cutout Rigging', level: 'Advanced', highlight: 'Smart bone hierarchies & IK setup' },
-      { name: 'Phonetic Lip Sync', level: 'Expert', highlight: 'Multi-lingual dialogue viseme matching' },
-      { name: 'Extreme Smear Frames', level: 'Specialty', highlight: 'High-speed action & impact frames' }
-    ]
+      { name: 'Adobe Animate CC', level: 'Primary Tool', highlight: 'Symbol rigs, timelines & scene builds' },
+      { name: 'Character Animation', level: 'Senior', highlight: 'Weight, arcs & expressive acting' },
+      { name: 'Lip Sync', level: 'Expert', highlight: 'Hindi & English phoneme mouth timing' },
+      { name: 'Traditional & Frame-by-Frame', level: 'Core Craft', highlight: 'Squash-and-stretch & smear frames' },
+      { name: 'Character Rigging', level: 'Advanced', highlight: 'Multi-pose cutouts & hand pose libraries' },
+    ],
   },
   {
-    title: 'Design & Visual Development',
-    description: 'Visual identity, turnarounds, and Indian cultural aesthetics.',
+    title: 'Design & Storyboarding',
+    description: 'Translating scripts into clear storyboards, assets, and scene layouts.',
     skills: [
-      { name: 'Character Design', level: 'Mastery', highlight: 'Distinctive silhouettes & attire' },
-      { name: 'Visual Development', level: 'Advanced', highlight: 'Atmospheric color script & lighting' },
-      { name: 'Storyboarding & Staging', level: 'Advanced', highlight: 'Cinematic composition & camera beats' },
-      { name: 'Model Sheet Turnarounds', level: 'Expert', highlight: '360-degree anatomical consistency' },
-      { name: 'Traditional Indian Motifs', level: 'Heritage', highlight: 'Folk art, textiles & architecture' }
-    ]
+      { name: 'Storyboarding & Animatics', level: 'Production', highlight: 'Script-to-screen pacing & staging' },
+      { name: 'Character Design', level: 'Mastery', highlight: 'Indian villagers, sages, horror & modern cast' },
+      { name: 'Motion Graphics', level: 'Advanced', highlight: 'Transitions, VFX & title compositing' },
+      { name: 'Video Editing', level: 'Production', highlight: 'Long-form episodes & 9:16 Reels cuts' },
+      { name: 'Computer & 3D Awareness', level: 'Hybrid', highlight: 'Multiplane depth & puppet studio rigs' },
+    ],
   },
   {
-    title: 'Storytelling & Creator Hub',
-    description: 'Narrative pacing, YouTube creation, and animation education.',
+    title: 'Creator & Education Hub',
+    description: 'Two YouTube channels, Instagram Reels, and community mentorship.',
     skills: [
-      { name: 'Short-Form Visual Stories', level: 'Creator', highlight: 'Engaging narrative in under 60 seconds' },
-      { name: 'Indian Cultural Folklore', level: 'Core Focus', highlight: 'Mythology, rural tales & heritage' },
-      { name: 'Behind-the-Scenes Education', level: 'Community', highlight: 'Demystifying animation workflows' },
-      { name: 'Multiplane Compositing', level: 'Production', highlight: 'Film grain, lighting bloom & depth' }
-    ]
-  }
+      { name: 'Scary Crow (@ScaryCrow-v8v)', level: '464.4K+ Views', highlight: 'Hindi 2D horror & suspense films' },
+      { name: 'Toon Acharya (@ToonAcharya)', level: '113+ Videos', highlight: 'Moral stories & Animate CC tutorials' },
+      { name: 'Live Q&A Doubt Clearing', level: 'Community', highlight: 'Interactive troubleshooting streams' },
+      { name: 'Animation Production', level: 'End-to-End', highlight: 'Voice, SFX, subtitles & 4K delivery' },
+    ],
+  },
 ];

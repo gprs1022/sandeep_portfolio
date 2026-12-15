@@ -108,11 +108,11 @@ export const ProjectDetails: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-6 rounded-2xl overflow-hidden border border-[#f4efe6]/10 aspect-[4/3] bg-[#0a0908]">
+            <div className="md:col-span-6 rounded-2xl overflow-hidden border border-[#f4efe6]/10 aspect-[4/3] bg-gradient-to-b from-[#f8f5ef] to-[#e6dfd2] p-3 flex items-center justify-center">
               <img
                 src={project.characterDesign.image}
                 alt={project.characterDesign.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="md:col-span-6 space-y-4">
@@ -144,8 +144,8 @@ export const ProjectDetails: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             {project.storyboard.panels.map((panel, idx) => (
               <div key={idx} className="rounded-xl overflow-hidden bg-[#141210] border border-[#f4efe6]/08">
-                <div className="aspect-[4/3] w-full">
-                  <img src={panel.image} alt={panel.frame} className="w-full h-full object-cover" />
+                <div className="aspect-video w-full bg-[#0a0908]">
+                  <img src={panel.image} alt={panel.frame} className="w-full h-full object-contain" />
                 </div>
                 <div className="p-3">
                   <div className="text-xs font-mono font-bold text-[#e5a93b]">{panel.frame}</div>
@@ -183,11 +183,11 @@ export const ProjectDetails: React.FC = () => {
           </div>
 
           <div className="p-6 sm:p-8 rounded-3xl bg-[#141210] border border-[#f4efe6]/08 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-7 aspect-video rounded-2xl overflow-hidden border border-[#f4efe6]/10">
+            <div className="md:col-span-7 aspect-video rounded-2xl overflow-hidden border border-[#f4efe6]/10 bg-[#0a0908]">
               <img
                 src={project.processSteps[activeProcessTab]?.image}
                 alt={project.processSteps[activeProcessTab]?.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="md:col-span-5 space-y-3">
